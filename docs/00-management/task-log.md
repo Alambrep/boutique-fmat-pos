@@ -1,6 +1,6 @@
 # Task log
 
-> **Tasks:** T-11 (delivery 1), T-26 (delivery 2) · **Rubric criteria:** 2, 6 (delivery 1); 5a (delivery 2) · **Source of truth:** [GitHub issues](https://github.com/Alambrep/boutique-fmat-pos/issues) and git history. Times are local (UTC−6).
+> **Tasks:** T-11 (delivery 1), T-26 (delivery 2), T-44 (delivery 3) · **Rubric criteria:** 2, 6 (delivery 1); 5a (delivery 2); 7 (delivery 3) · **Source of truth:** [GitHub issues](https://github.com/Alambrep/boutique-fmat-pos/issues) and git history. Times are local (UTC−6).
 >
 > **Hours:** time was tracked per work session, not per task (see the [logbook](logbook/)). Per-task hours are not reported to avoid inventing figures; from delivery 2 on, each issue will record estimated and actual hours.
 
@@ -55,3 +55,27 @@ Commits per task are listed in each issue's *Evidence* section and regenerated h
 
 **Why actual hours are far below the estimates.** Estimates were set assuming the author drafts each artifact. Drafting, coding and checking were done by the AI assistant during sessions directed by the author (see [README §12](../../README.md#12-ai-assistance-statement)); actual hours are the session time, which is what the logbook can support.
 
+
+## Delivery 3
+
+Owner of every task: **Alan Pérez** (individual project). Same status values and definition of done as delivery 2. **Estimated** hours were set when the issues were created (2026-11-27), before work on them started; **actual** hours come from the [logbook](logbook/) and are filled in when each task closes.
+
+| Task | Title | Owner | Rubric | Status | Est. h | Actual h | Definition of done (summary) | Issue |
+|---|---|---|---|---|---|---|---|---|
+| T-29 | Delivery 3 setup | Alan Pérez | All, 7 | In progress | 1.0 | | Rubric 3 transcribed; rubric map; schedule replanned; `trace.py --check` passes | [#33](https://github.com/Alambrep/boutique-fmat-pos/issues/33) |
+| T-30 | Communications, call, Q-xx and H-xx | Alan Pérez | 1, 3 | In progress | 1.0 | | Communications recorded; call summary; Q-xx and H-xx updated; no verbatim transcript | [#34](https://github.com/Alambrep/boutique-fmat-pos/issues/34) |
+| T-31 | Analysis of existing points of sale | Alan Pérez | 3 | In progress (draft) | 4.0 | | Feature checklist; 5–7 products with sources; patterns; sources checked | [#35](https://github.com/Alambrep/boutique-fmat-pos/issues/35) |
+| T-32 | Build-or-buy decision | Alan Pérez | 1, 3 | In progress (draft) | 1.5 | | UADY needs; weighted matrix with the author's weights; conclusion; D1–D5 revised; summary sent | [#36](https://github.com/Alambrep/boutique-fmat-pos/issues/36) |
+| T-33 | Store visits | Alan Pérez | 3 | Planned | 3.0 | | Both stores visited; notes with the guide; implications | [#37](https://github.com/Alambrep/boutique-fmat-pos/issues/37) |
+| T-34 | Requirements and user model revision | Alan Pérez | 1, 3 | Planned | 2.0 | | Change log; personas and scenarios revised; no ID renumbered | [#38](https://github.com/Alambrep/boutique-fmat-pos/issues/38) |
+| T-35 | Simulated catalog and inventory | Alan Pérez | 3 | Planned | 1.5 | | Real names and prices with source; stock labeled as simulated | [#39](https://github.com/Alambrep/boutique-fmat-pos/issues/39) |
+| T-36 | Prototype v3 and evolution log | Alan Pérez | 3 | Planned | 3.0 | | v3 on a phone; evolution v2 → v3; traceability; author's review | [#40](https://github.com/Alambrep/boutique-fmat-pos/issues/40) |
+| T-37 | Protocol update and pilot | Alan Pérez | 4 | Planned | 2.0 | | Remote 20-minute protocol; groups; pilot and adjustments | [#41](https://github.com/Alambrep/boutique-fmat-pos/issues/41) |
+| T-38 | Analytical comparison of the sale task | Alan Pérez | 3, 4 | Planned | 1.5 | | Same task in every app; steps, taps, screens | [#42](https://github.com/Alambrep/boutique-fmat-pos/issues/42) |
+| T-39 | Usability test sessions | Alan Pérez | 4 | Planned | 3.0 | | Consent; sheets and SUS anonymized; participants per group | [#43](https://github.com/Alambrep/boutique-fmat-pos/issues/43) |
+| T-40 | Test analysis and results | Alan Pérez | 4 | Planned | 3.0 | | Metrics against levels per group; problems with severity; H-xx updated | [#44](https://github.com/Alambrep/boutique-fmat-pos/issues/44) |
+| T-41 | Prototype v3.1 *(conditional)* | Alan Pérez | 3 | Planned | 1.5 | | Each change linked to a finding | [#45](https://github.com/Alambrep/boutique-fmat-pos/issues/45) |
+| T-42 | Summary of the three deliveries and product by phase | Alan Pérez | 1, 2, 3 | Planned | 2.0 | | Changes per delivery; product by phase; transitions | [#46](https://github.com/Alambrep/boutique-fmat-pos/issues/46) |
+| T-43 | Lessons learned | Alan Pérez | 5 | Planned | 1.5 | | Each lesson with evidence; mistakes; course objective | [#47](https://github.com/Alambrep/boutique-fmat-pos/issues/47) |
+| T-44 | Logbook, tracking and contribution metric | Alan Pérez | 7 | In progress | 1.0 | | Task log current; logbook per session; metric recomputed | [#48](https://github.com/Alambrep/boutique-fmat-pos/issues/48) |
+| T-45 | Video and closing | Alan Pérez | 6 | Planned | 3.0 | | Video ≤ 5 min; rubric map with self-assessment; PR and tag | [#49](https://github.com/Alambrep/boutique-fmat-pos/issues/49) |
