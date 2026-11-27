@@ -1,6 +1,6 @@
 # Schedule
 
-> **Task:** T-10 · **Rubric criterion:** 2 · **Owner of every task:** Alan Pérez (individual project)
+> **Tasks:** T-10, T-14, T-29 · **Rubric criteria:** 2 (delivery 1), 5a (delivery 2), 7 (delivery 3) · **Owner of every task:** Alan Pérez (individual project)
 >
 > Actual dates and times come from the git history and GitHub issues; see the [task log](task-log.md) and [logbook](logbook/).
 
@@ -14,7 +14,7 @@
 |---|---|---|---|---|
 | 1 | `first-delivery` | Project definition, hypothesis-based user modeling (proto-personas), initial requirements, research plan | 2026-09-30 | Delivered (tag `delivery-1`) |
 | 2 | `second-delivery` | Requirements evolution, design guidelines, low-fidelity prototype, interaction design, inspection (optional), usability test protocol (V-07 sketch); field research (V-01…V-06) ready but blocked pending the client's permission | 2026-10-31 | Delivered (tag `delivery-2`) |
-| 3 | `third-delivery` | Iterated prototype, usability testing, technical tests (V-08) | To be announced | Planned |
+| 3 | `third-delivery` | Analysis of existing points of sale and build-or-buy decision, store visits, prototype v3, usability tests, summary of the three deliveries, lessons learned | 2026-12-09 at the latest (target 2026-12-07) | In progress |
 
 ## 2. Delivery 1 — activities
 
@@ -101,13 +101,34 @@ Cut order: **T-25 → T-22 → T-15 (reduced)**. A cut task is closed as *Cancel
 | Fri 2026-10-30 (session from 16:31) | — | Checkpoint B (14:00) not met: no session before 16:31, so **T-25 is cancelled**. Done: T-20 phone test (author), T-16, T-17, T-24 (except the Spanish SUS text) ([logbook](logbook/2026-10-30.md)) |
 | Sat 2026-10-31 | T-28 video and closing | Done: Spanish SUS added (T-24), prototype v2 (T-23), author's reviews applied (T-15), video recorded by the author, closing ([logbook](logbook/2026-10-31.md)) |
 
-## 6. Delivery 3 — planned activities (dates to be set when announced)
+## 6. Delivery 3 — plan (due 2026-12-09)
 
-The final delivery rubric ([original](../../client/originals/Rubric_Final_Delivery-HCI.pdf)) asks for a summary of the changes across the three deliveries, the product by user-centred design phase with the transition between stages and prototypes, the usability tests in detail (materials, evidence, analysis, results), lessons learned, the presentation and teamwork. Delivery 2 artifacts are built so they can be reused: requirement change log, versioned prototypes with an evolution log, and a test protocol that can be run as is.
+**How this plan was built.** In the call of 2026-11-27 the client set the last day of the semester, **2026-12-09**, as the latest due date, and said the work should have started with an analysis of existing points of sale and a build-or-buy decision ([summary](meetings.md#2026-11-27-call--summary)). The plan was rebuilt the same day around that analysis, and tasks T-29…T-45 were created as issues with estimated hours, **before** work on them started ([milestone "Delivery 3"](https://github.com/Alambrep/boutique-fmat-pos/milestone/3)). Target: close on 2026-12-07 and keep 2026-12-08 and 2026-12-09 as a buffer for the client's review.
 
-| Week | Activities | Tasks (to be created) |
+**Change from the previous version of this section.** It planned field research (V-01…V-06), test rounds including a two-week memorability task, and technical tests on a phone (V-08). After the call, interviews and technical tests were cancelled and observation was replaced by store visits ([validation plan §8](../02-research/validation-plan.md#8-delivery-3-status-of-the-activities)); the two-week memorability task does not fit the remaining time.
+
+**Author's availability** (author's statement, 2026-11-27): little or no time from 2026-11-27 to 2026-11-29; full days from 2026-11-30. Work that does not need the author is done with the AI assistant in those days and reviewed by the author on 2026-11-30.
+
+| Day | Tasks | What only the author can do | Est. (h) |
+|---|---|---|---|
+| Fri 2026-11-27 | Issues and milestone; T-29 setup; T-30 call record | Send the invitations to the test participants | 2.0 |
+| Sat 2026-11-28 – Sun 2026-11-29 | T-31 analysis of existing points of sale; T-32 draft decision and one-page summary for the client | Product list and prices of the client's catalog (T-35); weights of the decision matrix (T-32) | 5.5 |
+| Mon 2026-11-30 | T-32 review and summary sent to the client with a meeting request; T-33 store visits; T-34 requirements and user model; T-35 catalog; T-36 v3 starts; T-38 starts | Review and send the summary; visit the stores; same sale task in the commercial apps (T-38) | 6.5 |
+| Tue 2026-12-01 | T-36 v3 finished; T-37 protocol update and pilot; T-38 | Pilot; meeting with the client if he gives a time | 6.5 |
+| Wed 2026-12-02 – Thu 2026-12-03 | T-39 test sessions | Run the sessions | 3.0 |
+| Fri 2026-12-04 | T-40 analysis and results; T-41 v3.1 *(conditional)* | Review the results | 4.5 |
+| Sat 2026-12-05 | T-42 summary of the three deliveries and product by phase; T-43 lessons learned | Write the lessons learned | 3.5 |
+| Sun 2026-12-06 – Mon 2026-12-07 | T-45 slides, video, rubric map, PR and tag | Record the video; approve the PR; tell the client | 3.0 |
+| Every session | T-44 logbook, task tracking, contribution metric | — | 1.0 |
+
+Total estimated: **35.5 h**; without the conditional task (T-41): **34.0 h**. T-36 and T-38 are split between Monday and Tuesday; their hours are counted on the day they finish.
+
+**Checkpoints and cut order.**
+
+| Checkpoint | Condition to go ahead | If not met |
 |---|---|---|
-| 1 | Field research V-01…V-06 when permission is granted; iterate the prototype on its findings and on the delivery 2 pilot, if run | T-29 |
-| 2 | Usability test rounds (V-07), including the two-week memorability task (NFR-05) | T-30 |
-| 3 | Technical tests on a reference low-end phone: performance, offline, scanner and printer (V-08) | T-31 |
-| 4 | Final requirements revision, lessons learned, report and presentation | T-32…T-33 |
+| A — Mon 2026-11-30, morning | Analysis (T-31) and draft decision (T-32) reviewed by the author | Send the summary to the client marked as preliminary; do not delay the meeting request |
+| B — Mon 2026-11-30, end of day | At least three student participants confirmed for 2026-12-02 or 2026-12-03 | Run the sessions with the participants available and report the number as it is |
+| C — Fri 2026-12-04, end of day | Test results (T-40) complete | Cut **T-41**; the changes go to the results as recommendations |
+
+Cut order: **T-41 → T-38 (reduced to one commercial app) → T-33 (one store)**. A cut task is closed as *Cancelled* in the task log, with the reason.
