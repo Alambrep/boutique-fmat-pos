@@ -80,18 +80,64 @@ From the client: three stores, fewer than 50 products in different categories, s
 
 **Options:** A — Loyverse · B — Clip (already in use) · C — Shopify POS · D — Odoo · E — custom design (this project).
 
-**Criteria and weights.** The weights are **set by the author** (pending); the AI assistant proposes the criteria only.
+### 5.1 Weights
 
-| Criterion | What it measures | How it is scored (1–5) | Weight |
-|---|---|---|---|
-| K1 Coverage | *Must* needs U1–U8 covered | Count from §4: 8 → 5 … 0–1 → 1 | *Author* |
-| K2 Cost | Yearly cost for three stores | Lowest → 5; a custom design counts development and maintenance | *Author* |
-| K3 Fit | Works with what the boutique has (Clip terminal, phones) | From §4 and T-38 | *Author* |
-| K4 Ease for student staff | Steps and taps for the same sale | From T-38 (analytical comparison) | *Author* |
-| K5 Interuady | U3 and U4 | From §4 | *Author* |
-| K6 Risk | Setup, maintenance, dependence on a vendor or on one developer | Author's judgment, stated with the reason | *Author* |
+Set by the author on 2026-12-01, **before** any option was scored. The AI assistant proposed three distributions of 100 points; the author chose the one that puts cost and risk first and moved part of their weight to fit.
 
-**Coverage so far (K1, objective).** *Must* needs with **Yes** (free / paid) in §4: Odoo 7 (U1–U3, U5–U8; cost with Inventory not confirmed) and U4 partly; Loyverse 6 free + 1 paid; Shopify POS 6 + 1 paid; eleventa 6 3 (U1, U5 without stores, U7); Clip 2 (U1, U2) plus one inventory without stores. No product covers U4 fully; Odoo comes closest.
+| Criterion | What it measures | Weight |
+|---|---|---|
+| K1 Coverage | *Must* needs U1, U2 and U5–U8 (Interuady is K5, so it is not counted twice) | 25 |
+| K2 Cost | Licence cost for three stores | 25 |
+| K3 Fit | Connection with the Clip terminal and where the personal data live | 20 |
+| K6 Risk | What has to be built, hosted or maintained to adopt it | 15 |
+| K5 Interuady | The Interuady features of U3 and U4 | 10 |
+| K4 Ease for student staff | Effort for the same sale | 5 |
+
+### 5.2 Scoring rules (0–5)
+
+| Criterion | Rule |
+|---|---|
+| K1 Coverage | 5 × (needs covered ÷ 6), free or paid, from §4 |
+| K2 Cost | Linear normalization of the yearly licence cost in Mexican pesos: 5 − 4 × (cost − lowest) ÷ (highest − lowest). Dollars converted at the Banco de México FIX of 2026-12-01, MXN 19.6533 per dollar `[R77]`. Options whose cost is unknown are shown as a range from 1 to 5 |
+| K6 Risk | 5: already in use and nothing to build · 4: ready product, no own development or hosting · 2: own development and hosting on an open base · 1: the same from scratch. Gaps are not counted here: they already lower K1 and K5 |
+| K3 Fit | 1 + Clip (2 native or by API, 1 through a third-party module, 0 none) + data (2 hosted by UADY, 1 optional, 0 cloud only) |
+| K5 Interuady | 1 + 1 for each: own payment method, paying unit mandatory, balance per unit, requester and receipt mandatory |
+| K4 Ease | 3 for every option: no comparative data (the products were not tried); to be updated if the usability tests give data |
+
+Each option is scored in the configuration whose cost is used: Odoo as the Standard plan on Odoo Online, where custom modules cannot be installed `[R73]`.
+
+### 5.3 Scores
+
+| Option | K1 Coverage | K2 Cost | K6 Risk | K3 Fit | K5 Interuady | K4 Ease |
+|---|---|---|---|---|---|---|
+| Custom design | 5.00 (6 of 6, by design) | unknown (1–5) | 2 (own development and hosting, on an open base such as R74) | 5 (Clip API 2 `[R68, R69]` + hosted by UADY 2) | 5 (all four) | 3 |
+| Odoo (Standard, online) | 5.00 (6 of 6) | 3.22 (MXN 29,338: US$ 31.10 × 4 users × 12 `[R76]`) | 4 | 1 (no Clip module online `[R73]` + cloud 0) | 4 (method, mandatory customer and balance `[R67]`; no requester or receipt `[R72]`) | 3 |
+| Loyverse | 5.00 (6 of 6; roles paid) | 4.21 (MXN 14,740: USD 250 × 3 stores `[R43]`) | 4 | 1 (no Clip `[R45]` + cloud 0) | 2 (custom payment type only `[R25]`) | 3 |
+| eleventa 6 | 2.50 (3 of 6) | 5.00 (MXN 3,096: 2 subscriptions of MXN 1,548 `[R62]`) | 4 | 1 (card through Mercado Pago `[R63]` + cloud backup 0) | 1 | 3 |
+| Shopify POS | 5.00 (6 of 6; roles with POS Pro) | 1.00 (MXN 62,028: MXN 399 × 12 + MXN 1,590 × 3 × 12 `[R46]`) | 4 | 1 | 2 (custom method `[R27]`) | 3 |
+| Clip (app) | 1.67 (2 of 6) | unknown (Clip Empresas has no public price) | 4 (its catalog and inventory are not in use today) | 3 (it is the terminal 2 + cloud 0) | 1 | 3 |
+
+### 5.4 Result and break-even
+
+| Weights | Ranking (weighted score, 0–5) |
+|---|---|
+| **Author's** (25, 25, 15, 20, 10, 5) | Loyverse 3.45 · **Custom design 3.45–4.45** · Odoo 3.40 · eleventa 6 2.92 · Shopify POS 2.65 · Clip 2.12–3.12 |
+| Cost and risk first (25, 30, 20, 10, 10, 5) | Loyverse 3.76 · Odoo 3.67 · eleventa 6 3.27 · Custom design 3.10–4.30 · Shopify POS 2.80 · Clip 2.07–3.27 |
+| Equal | **Custom design 3.52–4.20** · Odoo 3.37 · Loyverse 3.20 · eleventa 6 2.73 · Shopify POS 2.65 · Clip 2.25–2.93 |
+
+The custom design's cost is unknown, so the matrix cannot say whether it wins; it can say **how much it may cost and still win**. A custom design is not paid every year like a licence: it is a one-time development cost, then hosting and maintenance (maintenance may be covered by a warranty for a period and contracted afterwards). It is therefore compared with the licences over a horizon of years: development + hosting + maintenance over N years against the licences paid during those N years.
+
+| Weights | The custom design wins if its total cost (development + hosting + maintenance) is below |
+|---|---|
+| **Author's** | about **MXN 185,700 over 3 years**, or MXN 309,400 over 5 years (MXN 61,900 a year on average) |
+| Cost and risk first | about MXN 88,400 over 3 years, or MXN 147,400 over 5 years |
+| Equal | about MXN 225,800 over 3 years (above the cost of the most expensive product, so it wins at almost any cost in that range) |
+
+**Judgment the author may revisit.** K3 gives 2 points to data hosted by UADY against 0 for cloud. The law only requires verifying a cloud provider `[R71]`; hosting by UADY also brings its own security duties. With 1 point instead of 2, the author's break-even falls to about MXN 150,300 over 3 years.
+
+**Assumptions.** Odoo with 4 users (three store attendants and the administrator; rotating students with their own accounts would raise it). Regular prices, without first-year discounts. Loyverse and Odoo publish prices without taxes; for Shopify and eleventa it is not stated. eleventa with one device per store. The custom design's 5s in K1, K3 and K5 exist by design: the prototype is what demonstrates them, not a working system.
+
+**History of this matrix.** Before this version, Interuady was counted both in K1 and K5, and Odoo was scored with features of a self-hosted installation but the price of the online plan; both were corrected after the author asked for an objective review (2026-12-01).
 
 **Value added to defend (author's position, 2026-12-01).** The products checked already handle selling in general. None fits three things that belong to the boutique and to UADY: its Clip terminal, Interuady, and the handling of personal data that the law requires of UADY. The first draft (2026-11-27, written by the AI assistant) concluded that no advantage had been found; the author rejected that conclusion as premature and asked for an effort to find and defend one, which is part of the exercise. Each proposal below was then checked against the products, and the author asked for more than one, so that the case does not rest on Interuady alone.
 
