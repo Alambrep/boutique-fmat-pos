@@ -57,7 +57,7 @@ From the client: three stores, fewer than 50 products in different categories, s
 | U1 Catalog, variants | **Yes** `[R45]` | Catalog **yes**, up to 1,000 products, categories, barcode `[R49, R50]`; variants not found | **Yes** `[R47]` | **Yes** `[R56]` | Catalog of preloaded products `[R62]`; variants not mentioned |
 | U2 Cash and card | **Yes**, custom payment types `[R25]` | **Yes**: card on the terminal `[R49]`; cash recorded in the app `[R58]` | **Yes**, custom methods `[R27]` | **Yes** `[R52]` | Card through Mercado Pago `[R63]`; cash not mentioned |
 | U3 Interuady as a method | **Yes** (custom type) `[R25]` | Not found | **Yes** (custom method) `[R27]` | **Yes** (add methods) `[R52]` | Not mentioned |
-| U4 Interuady data and receivables | **No** mandatory fields per method or receivables found ([DR-1](desk-research.md#dr-1--existing-solutions)) | Not found | **No** (same, DR-1) | Not found | Not mentioned on the official pages `[R62, R63]`; a secondary source mentions credit `[R55]` |
+| U4 Interuady data and receivables | **No** mandatory fields per method or receivables found ([DR-1](desk-research.md#dr-1--existing-solutions)) | Not found | **No** (same, DR-1) | **Partly:** the *Customer account* payment method sells on credit to a mandatory customer and settles the debt later `[R67]`; a mandatory requester and the reference to the UADY receipt not found | Not mentioned on the official pages `[R62, R63]`; a secondary source mentions credit `[R55]` |
 | U5 Stock per store | **Yes**, free multi-store `[R23, R43]` | Inventory **yes**, updated by card and cash sales `[R59, R60]`; per store not found | **Yes** `[R47]` | Stock moves recorded automatically and data consolidated across all stores `[R66]`; stock per location with the Inventory app `[R56]`; effect on the free plan to verify `[R53]` | Inventory **yes** (eleventa 6) `[R62]`; per store not mentioned |
 | U6 Two roles | **Paid:** Employee management add-on `[R43]` | Per-user permissions only in **Clip Empresas**, for medium and large businesses `[R61]` | **Paid:** roles and permissions with POS Pro `[R46, R48]` | **Yes**: the users who can log into each point of sale are selected, and each order records the employee `[R64]` | Not mentioned `[R62]` |
 | U7 Cash-up | **Yes**, shifts `[R44]` | Not found | **Yes**, cash tracking `[R47]` | **Yes**: opening and closing cash control per session `[R65]` | Cashier and shift control (eleventa 6) `[R62]` |
@@ -91,16 +91,17 @@ From the client: three stores, fewer than 50 products in different categories, s
 | K5 Interuady | U3 and U4 | From §4 | *Author* |
 | K6 Risk | Setup, maintenance, dependence on a vendor or on one developer | Author's judgment, stated with the reason | *Author* |
 
-**Coverage so far (K1, objective).** *Must* needs with **Yes** (free / paid) in §4: Odoo 7 (U1–U3, U5–U8; cost with Inventory not confirmed); Loyverse 6 free + 1 paid; Shopify POS 6 + 1 paid; eleventa 6 3 (U1, U5 without stores, U7); Clip 2 (U1, U2) plus one inventory without stores. No product covers U4.
+**Coverage so far (K1, objective).** *Must* needs with **Yes** (free / paid) in §4: Odoo 7 (U1–U3, U5–U8; cost with Inventory not confirmed) and U4 partly; Loyverse 6 free + 1 paid; Shopify POS 6 + 1 paid; eleventa 6 3 (U1, U5 without stores, U7); Clip 2 (U1, U2) plus one inventory without stores. No product covers U4 fully; Odoo comes closest.
 
 **Value added to defend (author's position, 2026-12-01).** The products cover the basics of selling well, so the value added is not there; it is in the UADY's own processes, which none of them handles. The first draft (2026-11-27, written by the AI assistant) concluded that no advantage had been found; the author rejected that conclusion as premature and asked for an effort to find and defend one, which is part of the exercise. The proposal to defend with the client:
 
-| Proposal | What the products offer | How the prototype shows it |
+| Proposal | What the products offer | How far it holds |
 |---|---|---|
-| **Complete Interuady:** paying unit and requester mandatory, what each unit owes, and a reference to the receipt issued by the UADY financial system | At most a custom payment type (Loyverse `[R25]`, Shopify `[R27]`, Odoo `[R52]`); no mandatory data or receivables per unit (U4 row) | Interuady sale and accounts receivable screen |
-| **General and per-store inventory with two roles, with no cost per store** | Loyverse charges roles per store `[R43]`; Shopify POS costs MXN 5,169/month for three stores `[R46]`; Clip keeps one inventory `[R59, R60]`; Odoo's cost with Inventory not confirmed `[R53]` | The store attendant sees one store; the administrator sees all |
-| **Personal data under the UADY's control** | UADY issues its privacy notices as an obligated subject of the general data protection law `[R17, R19]`; Interuady stores requesters' names | Only the data needed, visible by role, with a privacy notice (FR-26, FR-39, NFR-22) |
-| **Reports in the format of UADY accounting** | Generic reports | Depends on the format UADY uses; asked to the client |
+| **Complete Interuady:** paying unit and requester mandatory, what each unit owes, and a reference to the receipt issued by the UADY financial system | Odoo's *Customer account* payment method sells on credit to a mandatory customer and settles later `[R67]`; Loyverse and Shopify allow only a custom payment type `[R25, R27]`; not found in Clip or eleventa | Against four of the five; against Odoo only the mandatory requester and the receipt reference, not confirmed |
+| **General and per-store inventory with two roles, with no cost per store** | Loyverse charges roles per store `[R43]`; Shopify POS costs MXN 5,169/month for three stores `[R46]`; Clip keeps one inventory `[R59, R60]`; Odoo's cost with Inventory not confirmed `[R53]` | Depends on Odoo's cost; a custom design also has development and maintenance costs |
+| **Personal data under the UADY's control** | UADY issues its privacy notices as an obligated subject of the general data protection law `[R17, R19]`; Interuady stores requesters' names; the vendors' data terms were not reviewed | Not verified |
+
+A fourth proposal (reports in the format of UADY accounting) was dropped by the author as overreaching.
 
 The client said Interuady alone is not a differentiator. The proposal is not the payment method but the whole process and its connection with UADY administration. If the client considers it insufficient, the fallback recommendation is Loyverse, which covers most of the *Must* needs with its free core.
 
