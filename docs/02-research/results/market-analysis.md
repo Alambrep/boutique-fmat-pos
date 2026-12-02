@@ -1,6 +1,6 @@
 # Analysis of existing points of sale — Delivery 3
 
-> **Tasks:** T-31 (analysis), T-32 (build-or-buy decision), T-38 (analytical comparison, pending) · **Rubric criteria:** 1, 3 · **Status:** **draft, 2026-11-27** — preliminary conclusion; the decision weights (§5) are set by the author, and the items marked *to verify* are checked hands-on in T-38.
+> **Tasks:** T-31 (analysis), T-32 (build-or-buy decision), T-38 (analytical comparison, pending) · **Rubric criteria:** 1, 3 · **Status:** **draft, 2026-11-27, updated 2026-12-01** — preliminary conclusion; the decision weights (§5) are set by the author, and the items marked *to verify* are checked hands-on in T-38.
 >
 > **Why this document exists.** In the [2026-11-27 call](../../00-management/meetings.md#2026-11-27-call--summary) the client said the first step should have been to analyse what existing points of sale already offer, size it to the UADY case, and decide whether designing one adds value or whether the right proposal is which one to buy. Delivery 1 compared four products briefly ([DR-1](desk-research.md#dr-1--existing-solutions)); this document extends that comparison and turns it into a decision.
 
@@ -54,27 +54,27 @@ From the client: three stores, fewer than 50 products in different categories, s
 
 | Need | Loyverse | Clip (app and Catálogo) | Shopify POS | Odoo Point of Sale | eleventa |
 |---|---|---|---|---|---|
-| U1 Catalog, variants | **Yes** `[R45]` | Catalog **yes**, up to 1,000 products, categories, barcode `[R49, R50]`; variants not found | **Yes** `[R47]` | **Yes** `[R56]` | To verify |
-| U2 Cash and card | **Yes**, custom payment types `[R25]` | Card **yes** (it is the terminal) `[R49]`; recording cash not found | **Yes**, custom methods `[R27]` | **Yes** `[R52]` | To verify |
-| U3 Interuady as a method | **Yes** (custom type) `[R25]` | Not found | **Yes** (custom method) `[R27]` | **Yes** (add methods) `[R52]` | To verify |
-| U4 Interuady data and receivables | **No** mandatory fields per method or receivables found ([DR-1](desk-research.md#dr-1--existing-solutions)) | Not found | **No** (same, DR-1) | Not found | Customer credit accounts mentioned by a secondary source `[R55]`; to verify |
-| U5 Stock per store | **Yes**, free multi-store `[R23, R43]` | Inventory **yes** `[R50]`; per store not found | **Yes** `[R47]` | Stock in every location with the Inventory app `[R56]`; effect on the free plan to verify `[R53]` | Multi-register edition `[R54]`; multi-store to verify |
-| U6 Two roles | **Paid:** Employee management add-on `[R43]` | Not found | **Paid:** roles and permissions with POS Pro `[R46, R48]` | Not checked | Employee management `[R55]`; to verify |
-| U7 Cash-up | **Yes**, shifts `[R44]` | Not found | **Yes**, cash tracking `[R47]` | Not checked | To verify |
-| U8 Reports | **Yes**; 31 days of history free, more is paid `[R43]` | Not found | **Yes** `[R47]` | Not checked | Sales reports `[R55]` |
+| U1 Catalog, variants | **Yes** `[R45]` | Catalog **yes**, up to 1,000 products, categories, barcode `[R49, R50]`; variants not found | **Yes** `[R47]` | **Yes** `[R56]` | Catalog of preloaded products `[R62]`; variants not mentioned |
+| U2 Cash and card | **Yes**, custom payment types `[R25]` | **Yes**: card on the terminal `[R49]`; cash recorded in the app `[R58]` | **Yes**, custom methods `[R27]` | **Yes** `[R52]` | Card through Mercado Pago `[R63]`; cash not mentioned |
+| U3 Interuady as a method | **Yes** (custom type) `[R25]` | Not found | **Yes** (custom method) `[R27]` | **Yes** (add methods) `[R52]` | Not mentioned |
+| U4 Interuady data and receivables | **No** mandatory fields per method or receivables found ([DR-1](desk-research.md#dr-1--existing-solutions)) | Not found | **No** (same, DR-1) | Not found | Not mentioned on the official pages `[R62, R63]`; a secondary source mentions credit `[R55]` |
+| U5 Stock per store | **Yes**, free multi-store `[R23, R43]` | Inventory **yes**, updated by card and cash sales `[R59, R60]`; per store not found | **Yes** `[R47]` | Stock in every location with the Inventory app `[R56]`; effect on the free plan to verify `[R53]` | Inventory **yes** (eleventa 6) `[R62]`; per store not mentioned |
+| U6 Two roles | **Paid:** Employee management add-on `[R43]` | Per-user permissions only in **Clip Empresas**, for medium and large businesses `[R61]` | **Paid:** roles and permissions with POS Pro `[R46, R48]` | Not checked | Not mentioned `[R62]` |
+| U7 Cash-up | **Yes**, shifts `[R44]` | Not found | **Yes**, cash tracking `[R47]` | Not checked | Cashier and shift control (eleventa 6) `[R62]` |
+| U8 Reports | **Yes**; 31 days of history free, more is paid `[R43]` | Reports by branch only in Clip Empresas `[R61]` | **Yes** `[R47]` | Not checked | Not mentioned |
 | U9 Transfers | Listed under inventory; tier to verify `[R45]` | Not found | **Yes** `[R47]` | To verify | To verify |
 | U10 Receipt | **Yes**, printed or electronic `[R45]` | Card receipt from the terminal (client) | **Yes** `[R47]` | Not checked | To verify |
-| U11 Phones or tablets | **Yes**, iPhone, iPad, Android `[R45]` | **Yes** (app and Clip terminals) `[R49]` | **Yes**, camera scanning on iOS devices `[R47]` | **Yes**, phones to laptops `[R56]` | **No:** Windows desktop `[R55]` |
-| U12 Offline | **Partly:** sales yes, stock levels and refunds no `[R22]` | Not found | **Partly:** cash and custom methods `[R26]` | **Yes**, *"con o sin conexión"* `[R52]` | To verify |
-| **License cost, 3 stores** | Core free; Employee management USD 25/month per store, so **USD 75/month** or USD 750/year; prices exclude taxes `[R43]` | App and Catálogo free `[R57]`; **3.6% + IVA** per card payment `[R49]`, which the boutique already pays | Basic from **MXN 399/month** + POS Pro **MXN 1,590/month per store**, billed annually `[R46]`: **MXN 5,169/month** for 3 stores | Point of Sale alone free with unlimited users `[R51, R53]`; adding Inventory changes the plan, price not confirmed | MonoCaja MXN 1,299, MultiCaja MXN 3,199, period not stated (secondary source) `[R54]` |
+| U11 Phones or tablets | **Yes**, iPhone, iPad, Android `[R45]` | **Yes** (app and Clip terminals) `[R49]` | **Yes**, camera scanning on iOS devices `[R47]` | **Yes**, phones to laptops `[R56]` | **Yes** for eleventa 6 (Windows, macOS, Android, iOS); MonoCaja and MultiCaja run on Windows computers `[R62, R63]` |
+| U12 Offline | **Partly:** sales yes, stock levels and refunds no `[R22]` | Not found | **Partly:** cash and custom methods `[R26]` | **Yes**, *"con o sin conexión"* `[R52]` | **Yes**, up to 7 days (eleventa 6) `[R63]` |
+| **License cost, 3 stores** | Core free; Employee management USD 25/month per store, so **USD 75/month** or USD 750/year; prices exclude taxes `[R43]` | App and Catálogo free `[R57]`; **3.6% + IVA** per card payment `[R49]`, which the boutique already pays | Basic from **MXN 399/month** + POS Pro **MXN 1,590/month per store**, billed annually `[R46]`: **MXN 5,169/month** for 3 stores | Point of Sale alone free with unlimited users `[R51, R53]`; adding Inventory changes the plan, price not confirmed | eleventa 6: MXN 149/month or MXN 1,548/year, 2 devices included; MonoCaja MXN 1,699 and MultiCaja MXN 3,499, one-time `[R62]` |
 
 **Reading the table.**
 
 - **Loyverse** covers U1–U3, U5, U7, U8 and U10 in its free core; role separation (U6) is the one *Must* that costs money. It shares with every product the gap in U4.
-- **Clip** is already at the boutique. Its catalog and inventory are free, but the sources checked do not show stores, roles or cash-ups; T-38 checks the app itself.
+- **Clip** is already at the boutique. Its app records card and cash sales and has a free catalog whose inventory updates with each sale, but it keeps one inventory, not one per store, and no cash-up feature was found; several branches and per-user permissions appear only in Clip Empresas, aimed at medium and large businesses.
 - **Shopify POS** covers the needs, but costs about MXN 5,169 a month for three stores.
 - **Odoo** is free for one app, but stock per store depends on a second app, which ends the free plan; its pricing page could not be opened (T-38).
-- **eleventa** runs on Windows desktops, which the stores do not have; it is kept as a reference for its customer credit accounts (U4).
+- **eleventa 6** runs on phones and computers, works offline up to 7 days and includes inventory and shift control, but its official pages do not mention stores, roles or credit; MonoCaja and MultiCaja need Windows computers, which the stores do not have.
 
 ## 5. Decision: design one or buy one
 
@@ -91,9 +91,9 @@ From the client: three stores, fewer than 50 products in different categories, s
 | K5 Interuady | U3 and U4 | From §4 | *Author* |
 | K6 Risk | Setup, maintenance, dependence on a vendor or on one developer | Author's judgment, stated with the reason | *Author* |
 
-**Coverage so far (K1, objective).** *Must* needs with **Yes** (free / paid) in §4: Loyverse 6 free + 1 paid; Shopify POS 6 + 1 paid; Odoo 3 confirmed, rest not checked; Clip 1–2 confirmed, rest not found; eleventa not comparable without the official page. A custom design would cover all eight by construction, but only on paper: none of it exists, and someone would have to build and maintain it.
+**Coverage so far (K1, objective).** *Must* needs with **Yes** (free / paid) in §4: Loyverse 6 free + 1 paid; Shopify POS 6 + 1 paid; Odoo 3 confirmed, rest not checked; eleventa 6 3 (U1, U5 without stores, U7); Clip 2 (U1, U2) plus one inventory without stores. A custom design would cover all eight by construction, but only on paper: none of it exists, and someone would have to build and maintain it.
 
-**Preliminary conclusion** (to confirm with the author's weights and T-38). The products checked cover the UADY minimum; the only need no product covers is **U4**, Interuady's mandatory data and receivables per unit. The client said Interuady is one more payment method and not a differentiator. With fewer than 50 products and three stores, **no competitive advantage has been found that justifies building a new point of sale**. The likely recommendation is to **adopt an existing product**: Loyverse as the leading candidate (free core, multi-store, shifts, custom payment types), with Clip's own app as the zero-change alternative if T-38 shows it handles stores and cash-ups. Interuady would be a custom payment type plus a short procedure for its data. The project's design work then shifts to configuring the chosen product for the UADY case, the Interuady procedure, and evaluating its usability with students.
+**Preliminary conclusion** (to confirm with the author's weights and T-38). The products checked cover the UADY minimum; the only need no product covers is **U4**, Interuady's mandatory data and receivables per unit. The client said Interuady is one more payment method and not a differentiator. With fewer than 50 products and three stores, **no competitive advantage has been found that justifies building a new point of sale**. The likely recommendation is to **adopt an existing product**: Loyverse as the leading candidate (free core, multi-store, shifts, custom payment types). Clip's own app, already in use, would need no change, but it does not separate inventory by store or offer a cash-up. Interuady would be a custom payment type plus a short procedure for its data. The project's design work then shifts to configuring the chosen product for the UADY case, the Interuady procedure, and evaluating its usability with students.
 
 **Effect on the project definition.** The differentiators D1–D5 of the [project definition](../../01-definition/project-definition.md) are revised in T-32 once the conclusion is confirmed: D1 (Interuady) does not hold according to the client.
 
@@ -114,6 +114,7 @@ The analytical comparison of the same sale in two or three apps and in v3 (steps
 
 ## 7. Limits of this draft
 
-- Several cells come from search-engine extracts or secondary sources; [references.md](../../references.md) says which ones were opened and which must still be opened (R47–R55).
+- Several cells come from search-engine extracts or secondary sources; [references.md](../../references.md) says which ones were opened and which must still be opened.
+- Updated 2026-12-01: Clip (cash sales, inventory, Clip Empresas) and eleventa (official prices and editions) after the author's review of the summary; R54 is superseded by the official prices in R62.
 - No product was installed or tried yet; that is T-38.
 - Prices change; they are the ones published on 2026-11-27.
