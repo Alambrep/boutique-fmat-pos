@@ -22,8 +22,16 @@ Written messages sent to the client and their outcome. The messages are quoted v
 | 2026-11-25 | In person | Alan Pérez | Alan Pérez spoke with the client | The client asked him to write to agree on a meeting; Alan Pérez wrote that night (channel and time *not recorded*) |
 | 2026-11-26 | *Not recorded* | Client | Answer to the 2026-11-25 message | The client had talked with CDU, asked what kind of prototype it is and proposed a call |
 | 2026-11-27 12:49 | Microsoft Teams call | — | See the [summary](#2026-11-27-call--summary) | — |
+| 2026-12-01, evening (time *not recorded*) | Microsoft Teams, direct message (federated external chat) | Alan Pérez | Sends the one-page summary of the analysis of existing points of sale (PDF shared as a OneDrive link) and asks for a few minutes in his cubicle or on a call to review it, or written comments if a meeting is not possible | None as of 2026-12-02 20:00 |
 
 The texts of the 2026-10-31 email and of the 2026-11-25 and 2026-11-26 messages are not in the repository; the rows above summarize them.
+
+<details>
+<summary>Message of 2026-12-01 (verbatim, Spanish)</summary>
+
+> Buenas noches, maestro, le escribo para comentarle que ya tengo el análisis de puntos de venta que me pidió en la llamada, con una comparación de varios productos y una propuesta de valor, del cual le adjunto un resumen. Me gustaría saber si me podría dar unos minutos en su cubículo o en una llamada cuando tenga oportunidad, para revisarlo juntos y escuchar sus comentarios antes de seguir con el prototipo, o si no es posible, un mensaje con sus observaciones también me ayudaría bastante. Muchas gracias.
+
+</details>
 
 **Effect on the project (deliveries 1 and 2).** Field research (V-01…V-06) could not start without the client's permission, and the open questions remained open until the 2026-11-27 call. The [validation plan](../02-research/validation-plan.md#7-delivery-2-status-of-the-activities) records what is blocked and what the project does meanwhile; the [schedule](schedule.md#5-delivery-2--plan-due-2026-10-31) was replanned accordingly.
 
@@ -128,4 +136,4 @@ The open questions and hypotheses were updated ([Q-xx](../../client/client-requi
 
 | Planned for | With | Purpose | Instrument |
 |---|---|---|---|
-| 2026-12-01 or 2026-12-02 (to be requested on 2026-11-30) | Professor (client) | Review of the analysis of existing points of sale, the build-or-buy conclusion and the direction of prototype v3 | One-page summary of the analysis (T-32) |
+| 2026-12-03 | Professor (client) | Follow-up of the 2026-12-01 message: a visit to his cubicle or, if that is not possible, a short message in the same Teams thread. If there is no answer by 2026-12-04, work continues with the plan and the lack of answer is recorded here | One-page summary of the analysis (T-32) |
