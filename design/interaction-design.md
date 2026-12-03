@@ -20,12 +20,12 @@ The interactions rest on the [scenarios](../docs/03-user-modeling/scenarios.md),
 | ID | Interaction | Why key | Persona | Scenarios | Screens | Functional requirements | Usability NFRs |
 |---|---|---|---|---|---|---|---|
 | IX-01 | Cash sale, correcting the sale before confirming | Essential: the most frequent task of the primary persona | P-01 | S-01, S-07 | SCR-02, SCR-03, SCR-04, SCR-05, SCR-09 | FR-13, FR-16, FR-17, FR-18, FR-22, FR-27, FR-29, FR-33 | NFR-01, NFR-03, NFR-04, NFR-11, NFR-28 |
-| IX-02 | Sale paid with Interuady | Most complex sale: three mandatory data, personal data, accounts receivable | P-01 | S-02 | SCR-04, SCR-07, SCR-09 | FR-20, FR-21, FR-24, FR-39 | NFR-06, NFR-07, NFR-22 |
-| IX-03 | Card sale, changing the payment method | Essential; must not record card data; recovery when the card is declined | P-01 | S-03 | SCR-04, SCR-06, SCR-09 | FR-17, FR-19, FR-33 | NFR-21, NFR-28 |
+| IX-02 | Sale paid with Interuady | Most complex sale: mandatory data (three in v1–v2, two in v3), personal data, accounts receivable | P-01 | S-02 | SCR-04, SCR-07, SCR-09 | FR-20, FR-21, FR-24, FR-39 | NFR-06, NFR-07, NFR-22 |
+| IX-03 | Card sale, changing the payment method | Essential; must not record card data; recovery when the card is declined; in v3 the amount is sent to the Clip terminal | P-01 | S-03 | SCR-04, SCR-06, SCR-09 | FR-17, FR-19, FR-33, FR-40 | NFR-21, NFR-28 |
 | IX-04 | Selling a product recorded as out of stock | Complex: offline data may be behind reality; must not block the sale nor hide the conflict | P-01 | S-05 | SCR-02, SCR-03, SCR-08, SCR-09, SCR-12 | FR-12, FR-22, FR-32 | NFR-07 |
 | IX-05 | Shift change on a shared phone | Complex: identity of offline sales; first use without training | P-01 | S-08 | SCR-11, SCR-01, SCR-02 | FR-30, FR-35, FR-38 | NFR-19, NFR-25 |
-| IX-06 | Registering a product with colors or sizes | Essential for P-02: every sale depends on this data | P-02 | S-04 | SCR-12, SCR-13, SCR-14 | FR-04, FR-05, FR-06, FR-07, FR-08, FR-34, FR-36 | NFR-26 |
-| IX-07 | Finding the Interuady notes of a unit | Essential for P-03; personal data limited by profile | P-03 | S-06 | SCR-15, SCR-16 | FR-25, FR-26 | NFR-20, NFR-27 |
+| IX-06 | Registering a product with colors or sizes | Essential for P-02: every sale depends on this data. **Not in v3** (CR-26): its screens existed in v1 and v2 | P-02 | S-04 | SCR-12 | FR-04, FR-05, FR-06, FR-07, FR-08, FR-34, FR-36 | NFR-26 |
+| IX-07 | Finding the Interuady notes of a unit | Essential for the administrator (P-03 until v2); personal data limited by role; in v3 the note can be marked as paid | P-02 | S-06 | SCR-15, SCR-16 | FR-25, FR-26, FR-41 | NFR-20, NFR-27 |
 
 ---
 
