@@ -73,21 +73,31 @@ items = [
     ("IX", len(set(re.findall(r"^\| (IX-\d\d) \|", read("design/interaction-design.md"), re.M)))),
 ]
 
-# ---------------------------------------------------------------- task log, delivery 2
-log = read("docs/00-management/task-log.md").split("## Delivery 2")[1]
-d2 = []
-for line in log.split("\n"):
-    if re.match(r"\| T-\d\d \|", line):
-        c = [x.strip() for x in line.strip().strip("|").split("|")]
-        hours = lambda t: float(m.group(1)) if (m := re.search(r"(\d+(?:\.\d+)?)", t)) else 0.0
-        status = re.match(r"\**(Completed|In progress|Planned|Cancelled)", c[4]).group(1)
-        d2.append({"id": c[0], "owner": c[2], "status": status, "est": hours(c[5]), "actual": hours(c[6])})
+# ---------------------------------------------------------------- task log, deliveries 2 and 3
+TASKLOG = read("docs/00-management/task-log.md")
+
+
+def parse_tasks(section):
+    out = []
+    for line in section.split("\n"):
+        if re.match(r"\| T-\d\d \|", line):
+            c = [x.strip() for x in line.strip().strip("|").split("|")]
+            hours = lambda t: float(m.group(1)) if (m := re.search(r"(\d+(?:\.\d+)?)", t)) else 0.0
+            status = re.match(r"\**(Completed|In progress|Planned|Cancelled)", c[4]).group(1)
+            out.append({"id": c[0], "owner": c[2], "status": status, "est": hours(c[5]), "actual": hours(c[6])})
+    return out
+
+
+d2 = parse_tasks(TASKLOG.split("## Delivery 2")[1].split("## Delivery 3")[0])
+d3 = parse_tasks(TASKLOG.split("## Delivery 3")[1]) if "## Delivery 3" in TASKLOG else []
 st = collections.Counter(t["status"] for t in d2)
 planned = [t for t in d2 if t["status"] != "Cancelled"]
 done = [t for t in d2 if t["status"] == "Completed"]
 est_done = sum(t["est"] for t in done)
 est_planned = sum(t["est"] for t in planned)
-owners = sorted({t["owner"] for t in d2})
+done3 = [t for t in d3 if t["status"] == "Completed"]
+est_done3 = sum(t["est"] for t in done3)
+owners = sorted({t["owner"] for t in d2 + d3})
 d1_rows = [[x.strip() for x in l.strip().strip("|").split("|")] for l in read("docs/00-management/task-log.md").split("## Delivery 2")[0].split("\n") if re.match(r"\| T-\d\d \|", l)]
 
 total = len(subjects)
@@ -116,5 +126,7 @@ print("| Member | Delivery 1 | Delivery 2 | Delivery 3 |\n|---|---|---|---|")
 for o in owners:
     mine = sum(t["est"] for t in done if t["owner"] == o)
     d1_mine = sum(1 for r in d1_rows if r[2] == o)
-    print(f"| {o} | {100 * d1_mine / len(d1_rows):.0f}% ({d1_mine} of {len(d1_rows)} tasks) | {100 * mine / est_done:.0f}% ({mine:.1f} of {est_done:.1f} h) | — |")
+    mine3 = sum(t["est"] for t in done3 if t["owner"] == o)
+    d3_cell = f"{100 * mine3 / est_done3:.0f}% ({mine3:.1f} of {est_done3:.1f} h)" if est_done3 else "—"
+    print(f"| {o} | {100 * d1_mine / len(d1_rows):.0f}% ({d1_mine} of {len(d1_rows)} tasks) | {100 * mine / est_done:.0f}% ({mine:.1f} of {est_done:.1f} h) | {d3_cell} |")
 
