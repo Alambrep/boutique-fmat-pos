@@ -44,7 +44,7 @@ Actual hours equal the sum of the session hours in the [logbook](logbook/) (0.8 
 
 Produced by `tools/metrics.py`, excluding the commit that updates this file.
 
-Snapshot: commit `58c2701` (2026-10-31 20:47, UTC−6)
+Snapshot: commit `58c2701` (2026-10-31)
 
 | Metric | Value |
 |---|---|
@@ -65,7 +65,7 @@ Commits per task:
 
 ### 2.2 Delivery 1 snapshot, as delivered
 
-Produced by `tools/metrics.py` at commit `e0854ac` (2026-09-30 15:20, UTC−6), excluding the commit that updated this file.
+Produced by `tools/metrics.py` at commit `e0854ac` (2026-09-30), excluding the commit that updated this file.
 
 | Metric | Value |
 |---|---|
@@ -97,7 +97,7 @@ Commits and lines measure the joint output of the author and the AI assistant (e
 |---|---|---|
 | Direction decisions | **15** | **17** | Rows of the decisions tables (§4) |
 | Facts supplied by the author that no document contained | **6**: the author's real name; the date and setting of the project brief (2026-08-14, in person); location and connectivity of the boutique's point at FMAT; the original client document and rubric; the presentation format (video); the delivery date (2026-09-30) | **8**: delivery 2 date and video limit; the text and screenshots of both messages to the client; the time of the reminder and the date of the in-person attempt; the delivery 2 and final rubrics; the number of proxy participants available; not knowing the terms *Interuady* and *C.P.*; the result of the test on his iPhone; the questionnaire file of the validated Spanish SUS | README header, [meeting log](meetings.md), `client/originals/`, [schedule](schedule.md), [logbook](logbook/) |
-| Reviews of the whole repository requested by the author | **2** (2026-09-29 17:39 and 18:33, both by Claude in separate conversations; the second in nine steps) | — | [Logbook 2026-09-29](logbook/2026-09-29.md) |
+| Reviews of the whole repository requested by the author | **2** (both on 2026-09-29, by Claude in separate conversations; the second in nine steps) | — | [Logbook 2026-09-29](logbook/2026-09-29.md) |
 | Reviews and tests done by the author | — | **3**: review of prototype v1 (2026-10-29); test on an iPhone 14 Pro Max (2026-10-30); review of the requirements changes and the Spanish materials (2026-10-31) | [Logbook 2026-10-29](logbook/2026-10-29.md), [prototype README](../../design/prototype/v1/README.md#test-on-a-real-phone) |
 | Actions outside the repository | — | **4**: reminder to the client (2026-10-19), attempt to meet him in person (2026-10-26), enabling GitHub Pages (2026-10-30), recording and publishing the video (2026-10-31) | [Meeting log](meetings.md#communications-with-the-client), [logbook](logbook/) |
 | Review proposals not applied or adapted after checking them against the files and sources | **12** | — | Listed with their reasons in the [logbook](logbook/2026-09-29.md); the checks were done with the AI assistant and the author received a summary after each step |
@@ -110,43 +110,43 @@ Because the AI assistant co-authored every commit, the author's contribution is 
 
 | Date and time | Decision | Effect on the project |
 |---|---|---|
-| 2026-09-28 19:35 | Work individually with a Lean UX proto-persona approach, without field research in delivery 1; prioritize speed; require that every assumption be labeled as a hypothesis and traced | Shaped all artifacts and labels (`H`, `CR`, `PRJ`) |
-| 2026-09-28 22:34 | One branch per delivery (`first-delivery`, …) | Branching convention in the README |
-| 2026-09-28 22:45 | All repository content in English | Repository translated; history rewritten once |
-| 2026-09-28 23:17 | Use the AI assistant openly and declare it | AI assistance statement (README §12) |
-| 2026-09-28 23:31 | Mention open questions in the video and send them to the client after the delivery | Presentation content; Q-01…Q-12 kept open |
-| 2026-09-28 23:41 | Provide prior knowledge about connectivity at the FMAT point | Evidence log entry for H-03 |
-| 2026-09-28 23:47 | Back every decision with verified, reliable sources | `references.md` (R1–R34 as of 2026-09-29) |
-| 2026-09-29 00:10 | Deliver the presentation as a video | `docs/05-presentation/` |
-| 2026-09-29 17:39 | Request an independent review of the whole repository against the rubric | Review findings (contradictions, unlabeled assumptions, outdated metrics) |
-| 2026-09-29 17:48 | Apply the review's critical and quick fixes; skip optional items; provide the date and setting of the project brief | FR-30…FR-34, H-15, H-16, Q-13, Q-14, S-07, [meeting log](meetings.md) |
-| 2026-09-29 18:20 | Keep the existing repository mentions of the presentation video; do not rewrite history to remove them | No history rewrite |
-| 2026-09-29 18:33 | Request a step-by-step audit of every artifact against the rubric and the client document, and review each step's outcome before moving on | Audit steps 1–8 applied selectively (see [logbook](logbook/2026-09-29.md)) |
-| 2026-09-29 18:57 | Correct the delivery date (2026-09-30) and use the extra time to finish the audit before recording the video | Due date corrected in README, schedule and milestone |
-| 2026-09-29 19:01 | Keep `main` unchanged until everything is ready, then merge `first-delivery` once | Closing order in the [schedule](schedule.md#3-closing-steps-for-delivery-1-due-2026-09-30) |
-| 2026-09-30 14:49 | Use the author's real name, Alan Pérez, instead of a nickname in every deliverable | Name corrected in all files and in the 13 GitHub issues |
+| 2026-09-28 | Work individually with a Lean UX proto-persona approach, without field research in delivery 1; prioritize speed; require that every assumption be labeled as a hypothesis and traced | Shaped all artifacts and labels (`H`, `CR`, `PRJ`) |
+| 2026-09-28 | One branch per delivery (`first-delivery`, …) | Branching convention in the README |
+| 2026-09-28 | All repository content in English | Repository translated; history rewritten once |
+| 2026-09-28 | Use the AI assistant openly and declare it | AI assistance statement (README §12) |
+| 2026-09-28 | Mention open questions in the video and send them to the client after the delivery | Presentation content; Q-01…Q-12 kept open |
+| 2026-09-28 | Provide prior knowledge about connectivity at the FMAT point | Evidence log entry for H-03 |
+| 2026-09-28 | Back every decision with verified, reliable sources | `references.md` (R1–R34 as of 2026-09-29) |
+| 2026-09-29 | Deliver the presentation as a video | `docs/05-presentation/` |
+| 2026-09-29 | Request an independent review of the whole repository against the rubric | Review findings (contradictions, unlabeled assumptions, outdated metrics) |
+| 2026-09-29 | Apply the review's critical and quick fixes; skip optional items; provide the date and setting of the project brief | FR-30…FR-34, H-15, H-16, Q-13, Q-14, S-07, [meeting log](meetings.md) |
+| 2026-09-29 | Keep the existing repository mentions of the presentation video; do not rewrite history to remove them | No history rewrite |
+| 2026-09-29 | Request a step-by-step audit of every artifact against the rubric and the client document, and review each step's outcome before moving on | Audit steps 1–8 applied selectively (see [logbook](logbook/2026-09-29.md)) |
+| 2026-09-29 | Correct the delivery date (2026-09-30) and use the extra time to finish the audit before recording the video | Due date corrected in README, schedule and milestone |
+| 2026-09-29 | Keep `main` unchanged until everything is ready, then merge `first-delivery` once | Closing order in the [schedule](schedule.md#3-closing-steps-for-delivery-1-due-2026-09-30) |
+| 2026-09-30 | Use the author's real name, Alan Pérez, instead of a nickname in every deliverable | Name corrected in all files and in the 13 GitHub issues |
 
 ### Delivery 2
 
 | Date and time | Decision | Effect on the project |
 |---|---|---|
-| 2026-10-27 21:59 | Start delivery 2 without waiting for the client's answer: first the work that does not depend on him; leave field research ready and record why it is pending | [Validation plan §7](../02-research/validation-plan.md#7-delivery-2-status-of-the-activities); replanned [schedule](schedule.md#5-delivery-2--plan-due-2026-10-31) |
-| 2026-10-27 21:59 | Create every task as an issue with estimated hours before working on it | T-14…T-28 created at 22:19 |
-| 2026-10-27 22:17 | Due date 2026-10-31, video ≤ 5 min; if time runs short, cut the pilot first, then the inspection | Checkpoints and cut order in the schedule |
-| 2026-10-27 22:17 | Make question 5 of the message to the client traceable | Q-17, linked to H-17 |
-| 2026-10-27 22:17 | Build the prototype as HTML in the repository instead of Figma | [Prototype v1](../../design/prototype/v1/) |
-| 2026-10-27 22:17 | Prototype UI text and participant-facing materials in Spanish; the SUS from a published, validated translation | `es/` folders; R42 |
-| 2026-10-27 22:17 | Recruit 2 proxy participants; run the pilot only if the mandatory work is done | T-25 conditional (later cancelled) |
-| 2026-10-27 22:17 | Inspection with the author as main evaluator and Claude as declared second evaluator; first to be cut | T-22 conditional (later cancelled) |
-| 2026-10-27 22:17 | Contribution 100% to the sole member, keeping the AI statement and author-attributable metrics | §0, §1 |
-| 2026-10-27 22:17 | Build delivery 2 so it can be reused in delivery 3, without extra work | Change log, versioned prototype, reusable protocol |
-| 2026-10-29 22:17 | Keep the prototype as it is (no changes requested); address the user as *tú* | [Logbook 2026-10-29](logbook/2026-10-29.md) |
-| 2026-10-29 22:17 | Cancel T-22 (inspection) | Rubric item 3 not done |
-| 2026-10-30 16:39 | Enable GitHub Pages and test the prototype on his phone | Online link; phone test |
-| 2026-10-30 16:53 | Accept that the keyboard covers the primary button while typing (B-3) | Recorded, not fixed |
-| 2026-10-31 17:28 | Fix B-1 in v2; keep B-2 because the full status text is clearer for new users | [Prototype evolution](../../design/prototype-evolution.md) |
-| 2026-10-31 19:30 | Record audio, with consent, in usability tests and interviews; never record the observation at the boutique | Consent scripts, validation plan §4, protocol §10 |
-| 2026-10-31 19:30 | Move field research to delivery 3 and contact the client again by email and in person | [Logbook 2026-10-31](logbook/2026-10-31.md) |
+| 2026-10-27 | Start delivery 2 without waiting for the client's answer: first the work that does not depend on him; leave field research ready and record why it is pending | [Validation plan §7](../02-research/validation-plan.md#7-delivery-2-status-of-the-activities); replanned [schedule](schedule.md#5-delivery-2--plan-due-2026-10-31) |
+| 2026-10-27 | Create every task as an issue with estimated hours before working on it | T-14…T-28 created before work on them started |
+| 2026-10-27 | Due date 2026-10-31, video ≤ 5 min; if time runs short, cut the pilot first, then the inspection | Checkpoints and cut order in the schedule |
+| 2026-10-27 | Make question 5 of the message to the client traceable | Q-17, linked to H-17 |
+| 2026-10-27 | Build the prototype as HTML in the repository instead of Figma | [Prototype v1](../../design/prototype/v1/) |
+| 2026-10-27 | Prototype UI text and participant-facing materials in Spanish; the SUS from a published, validated translation | `es/` folders; R42 |
+| 2026-10-27 | Recruit 2 proxy participants; run the pilot only if the mandatory work is done | T-25 conditional (later cancelled) |
+| 2026-10-27 | Inspection with the author as main evaluator and Claude as declared second evaluator; first to be cut | T-22 conditional (later cancelled) |
+| 2026-10-27 | Contribution 100% to the sole member, keeping the AI statement and author-attributable metrics | §0, §1 |
+| 2026-10-27 | Build delivery 2 so it can be reused in delivery 3, without extra work | Change log, versioned prototype, reusable protocol |
+| 2026-10-29 | Keep the prototype as it is (no changes requested); address the user as *tú* | [Logbook 2026-10-29](logbook/2026-10-29.md) |
+| 2026-10-29 | Cancel T-22 (inspection) | Rubric item 3 not done |
+| 2026-10-30 | Enable GitHub Pages and test the prototype on his phone | Online link; phone test |
+| 2026-10-30 | Accept that the keyboard covers the primary button while typing (B-3) | Recorded, not fixed |
+| 2026-10-31 | Fix B-1 in v2; keep B-2 because the full status text is clearer for new users | [Prototype evolution](../../design/prototype-evolution.md) |
+| 2026-10-31 | Record audio, with consent, in usability tests and interviews; never record the observation at the boutique | Consent scripts, validation plan §4, protocol §10 |
+| 2026-10-31 | Move field research to delivery 3 and contact the client again by email and in person | [Logbook 2026-10-31](logbook/2026-10-31.md) |
 
 ## 5. How to recompute
 

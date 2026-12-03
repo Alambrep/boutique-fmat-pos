@@ -31,7 +31,7 @@ def read(rel):
 
 
 head = git("rev-parse", "--short", "HEAD").strip()
-when = git("log", "-1", "--date=format-local:%Y-%m-%d %H:%M", "--format=%ad").strip()
+when = git("log", "-1", "--date=format-local:%Y-%m-%d", "--format=%ad").strip()
 subjects = git("log", "--no-merges", "--format=%s").strip().split("\n")
 merges = len(git("log", "--merges", "--format=%h").split())
 days = collections.Counter(git("log", "--no-merges", "--date=format-local:%Y-%m-%d", "--format=%ad").split())
@@ -101,7 +101,7 @@ owners = sorted({t["owner"] for t in d2 + d3})
 d1_rows = [[x.strip() for x in l.strip().strip("|").split("|")] for l in read("docs/00-management/task-log.md").split("## Delivery 2")[0].split("\n") if re.match(r"\| T-\d\d \|", l)]
 
 total = len(subjects)
-print(f"Snapshot: commit `{head}` ({when}, UTC−6)\n")
+print(f"Snapshot: commit `{head}` ({when})\n")
 print("| Metric | Value |\n|---|---|")
 print(f"| Commits (without merges) | **{total}** (" + ", ".join(f"{k}: {n}" for k, n in per_delivery.items()) + "); merge commits: " + str(merges) + " |")
 print("| Commits per day | " + ", ".join(f"{n} on {d}" for d, n in sorted(days.items())) + " |")

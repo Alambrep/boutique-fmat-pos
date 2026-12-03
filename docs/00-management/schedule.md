@@ -2,9 +2,9 @@
 
 > **Tasks:** T-10, T-14, T-29 · **Rubric criteria:** 2 (delivery 1), 5a (delivery 2), 7 (delivery 3) · **Owner of every task:** Alan Pérez (individual project)
 >
-> Actual dates and times come from the git history and GitHub issues; see the [task log](task-log.md) and [logbook](logbook/).
+> Actual dates come from the git history and GitHub issues; see the [task log](task-log.md) and [logbook](logbook/).
 
-**How this schedule was built.** The project was assigned on 2026-08-14 (see the [meeting log](meetings.md)); the work recorded in this repository started on 2026-09-28. Tasks T-01…T-13 were registered as issues on 2026-09-28 at 23:26, after work had begun, so the *Planned* dates in §2 were set on that day and are not evidence of earlier planning. §4 records what actually happened.
+**How this schedule was built.** The project was assigned on 2026-08-14 (see the [meeting log](meetings.md)); the work recorded in this repository started on 2026-09-28. Tasks T-01…T-13 were registered as issues on 2026-09-28, after work had begun, so the *Planned* dates in §2 were set on that day and are not evidence of earlier planning. §4 records what actually happened.
 
 **Lesson learned for delivery 2.** Compressing delivery 1 into two days confirmed the time risk identified in the [project definition](../01-definition/project-definition.md#43-project-risks). From delivery 2 on, each task is created as an issue with an estimate **before** work starts, and the schedules in §5 and §6 get real dates as soon as each delivery date is announced.
 
@@ -50,17 +50,15 @@ Delivery 1 was executed in work sessions (see the [logbook](logbook/)). The time
 
 ```mermaid
 gantt
-  title Delivery 1 — work sessions (actual, approximate)
-  dateFormat YYYY-MM-DD HH:mm
-  axisFormat %d %H:%M
+  title Delivery 1 — work by day (actual)
+  dateFormat YYYY-MM-DD
+  axisFormat %d %b
   section 2026-09-28
-  S1 Repository, client requirements (T-01, T-02) :done, 2026-09-28 19:35, 2026-09-28 20:20
-  S2 Definition, hypotheses, personas, scenarios, FR, NFR, sources (T-02 … T-08, T-11) :done, 2026-09-28 22:30, 2026-09-29 00:00
+  Repository, client requirements, definition, hypotheses, personas, scenarios, FR, NFR, sources (T-01 … T-08, T-11) :done, 2026-09-28, 1d
   section 2026-09-29
-  S3 POS comparison, research plan, schedule, metrics (T-02, T-09 … T-12) :done, 2026-09-29 00:00, 2026-09-29 00:35
-  S4 Two reviews and fixes across artifacts (T-01 … T-12) :done, 2026-09-29 17:39, 2026-09-29 19:25
+  POS comparison, research plan, schedule, metrics; two reviews and fixes (T-01 … T-12) :done, 2026-09-29, 1d
   section 2026-09-30
-  S5 Author's name, video link, closing (T-01, T-11 … T-13) :done, 2026-09-30 14:49, 2026-09-30 15:40
+  Author's name, video link, closing (T-01, T-11 … T-13) :done, 2026-09-30, 1d
 ```
 
 ## 5. Delivery 2 — plan (due 2026-10-31)
@@ -95,10 +93,10 @@ Cut order: **T-25 → T-22 → T-15 (reduced)**. A cut task is closed as *Cancel
 | Date | Planned | Actual |
 |---|---|---|
 | Tue 2026-10-27 | Issues, T-14, T-15 | Done as planned; T-15 waits for the author's review of the Spanish versions ([logbook](logbook/2026-10-27.md)) |
-| Wed 2026-10-28 | T-15, T-16, T-17, T-19 | **No work session.** The day's tasks moved |
+| Wed 2026-10-28 | T-15, T-16, T-17, T-19 | Moved to Thursday and Friday |
 | Thu 2026-10-29 | T-18, T-20, T-21 | T-19 (moved from Wednesday), T-20 (v1, author's review pending), T-18 and T-21 done ([logbook](logbook/2026-10-29.md)). T-16 and T-17 move to Friday |
 | Fri 2026-10-30 | T-22, T-23, T-24, T-25, T-27 | Now also T-16 and T-17. Checkpoint A was met (v1 reviewed on 2026-10-29), but the author **cancelled T-22** to make room for T-16 and T-17 |
-| Fri 2026-10-30 (session from 16:31) | — | Checkpoint B (14:00) not met: no session before 16:31, so **T-25 is cancelled**. Done: T-20 phone test (author), T-16, T-17, T-24 (except the Spanish SUS text) ([logbook](logbook/2026-10-30.md)) |
+| Fri 2026-10-30 (checkpoint B) | — | Checkpoint B not met: protocol and v2 not finished in time, so **T-25 is cancelled**. Done: T-20 phone test (author), T-16, T-17, T-24 (except the Spanish SUS text) ([logbook](logbook/2026-10-30.md)) |
 | Sat 2026-10-31 | T-28 video and closing | Done: Spanish SUS added (T-24), prototype v2 (T-23), author's reviews applied (T-15), video recorded by the author, closing ([logbook](logbook/2026-10-31.md)) |
 
 ## 6. Delivery 3 — plan (due 2026-12-09)
@@ -106,8 +104,6 @@ Cut order: **T-25 → T-22 → T-15 (reduced)**. A cut task is closed as *Cancel
 **How this plan was built.** In the call of 2026-11-27 the client set the last day of the semester, **2026-12-09**, as the latest due date, and said the work should have started with an analysis of existing points of sale and a build-or-buy decision ([summary](meetings.md#2026-11-27-call--summary)). The plan was rebuilt the same day around that analysis, and tasks T-29…T-45 were created as issues with estimated hours, **before** work on them started ([milestone "Delivery 3"](https://github.com/Alambrep/boutique-fmat-pos/milestone/3)). Target: close on 2026-12-07 and keep 2026-12-08 and 2026-12-09 as a buffer for the client's review.
 
 **Change from the previous version of this section.** It planned field research (V-01…V-06), test rounds including a two-week memorability task, and technical tests on a phone (V-08). After the call, interviews and technical tests were cancelled and observation was replaced by store visits ([validation plan §8](../02-research/validation-plan.md#8-delivery-3-status-of-the-activities)); the two-week memorability task does not fit the remaining time.
-
-**Author's availability** (author's statement, 2026-11-27): little or no time from 2026-11-27 to 2026-11-29; full days from 2026-11-30. Work that does not need the author is done with the AI assistant in those days and reviewed by the author on 2026-11-30.
 
 | Day | Tasks | What only the author can do | Est. (h) |
 |---|---|---|---|

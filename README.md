@@ -170,7 +170,7 @@ boutique-fmat-pos/
 │   │   ├── task-log.md                      # tasks, owner, estimated and actual hours
 │   │   ├── contribution-metrics.md          # objective individual contribution metric
 │   │   ├── meetings.md                      # meetings with the client
-│   │   └── logbook/                         # one entry per work session: YYYY-MM-DD.md
+│   │   └── logbook/                         # one entry per working day: YYYY-MM-DD.md
 │   ├── 01-definition/
 │   │   └── project-definition.md
 │   ├── 02-research/
@@ -252,7 +252,7 @@ Although this is an individual project, the process leaves verifiable evidence i
 
   Example: `docs(req): add NFR-01 to NFR-08 by usability attribute (T-07)`
 
-- **Logbook:** one entry per work session in `docs/00-management/logbook/YYYY-MM-DD.md` (what was done, decisions, hours, related tasks and commits).
+- **Logbook:** one entry per working day in `docs/00-management/logbook/YYYY-MM-DD.md` (what was done, decisions, hours, related tasks and commits).
 - **Contribution metric:** computed from the git history and the task log; see [`contribution-metrics.md`](docs/00-management/contribution-metrics.md). Base commands:
 
   ```bash
