@@ -6,6 +6,8 @@
 >
 > DI numbers are stable identifiers, not an order; some were added to earlier scenarios after later ones were written.
 
+> **Delivery 3.** After the [2026-11-27 call](../00-management/meetings.md#2026-11-27-call--summary): S-06 is performed by the administrator (P-02), since the client describes no Central Administration user (CR-19); in S-02 the *C.P.* field is dropped (CR-25); in S-03 the card amount is sent to the Clip terminal (FR-40); S-04 is not prototyped, because the client does not require a product registration screen (CR-26). The scenario texts below are those of delivery 1.
+
 ## Summary
 
 | ID | Proto-persona | Scenario | Main origins |
