@@ -172,7 +172,26 @@ The break-even needs an estimate to compare with. It is sized with **Use Case Po
 - Over **5 years** the cheapest case (lowest salary, 15% maintenance) falls below the break-even and the most expensive does not, so the result depends on the assumptions.
 - The estimate leans low: it uses employees' salaries, not what a contracted company would charge, leaves hosting out and uses the lowest hours per point. Each of these raises the real cost of the custom design.
 
-**Conclusion.** At market costs, buying Odoo is the better decision for three years and an uncertain one for five. The custom design is clearly worth it only if UADY develops and maintains it with its own resources (its staff or students), so that the cost it pays in money is mostly hosting. Whether UADY can do that is a question for the client (asked on 2026-12-01, see the [meeting log](../../00-management/meetings.md#communications-with-the-client)).
+**Development with AI assistants (author's observation, 2026-12-02).** The 20 hours per point come from estimates calibrated before AI coding assistants were common `[R81]`; if they are now a standard tool, the development effort, and the maintenance that is a share of it, may be lower. The evidence on how much is mixed:
+
+| Study | Effect on development time |
+|---|---|
+| Controlled experiment with GitHub Copilot, one task (an HTTP server in JavaScript) `[R83]` | 55.8% faster |
+| Controlled experiment on co-development with AI assistants, phase 1 `[R85]` | 30.7% median reduction |
+| Randomized trial with 16 experienced developers on 246 tasks in their own large repositories, early-2025 tools `[R84]` | 19% **slower** |
+| Telemetry of more than 100,000 GitHub developers, 2022–2026 `[R86]` | Coding activity rises strongly, but the gains translate only partly into software that is shipped |
+
+| Effect applied to the estimate of §5.5 | 3 years | 5 years |
+|---|---|---|
+| 19% slower `[R84]` | MXN 208,500 – 352,200 | MXN 256,600 – 469,600 |
+| None (estimate above) | MXN 175,200 – 296,000 | MXN 215,600 – 394,600 |
+| 30.7% less time `[R85]` | MXN 121,400 – 205,100 | MXN 149,400 – 273,500 |
+| 55.8% less time `[R83]` | MXN 77,400 – 130,800 | MXN 95,300 – 174,400 |
+| Break-even with the author's weights | MXN 168,400 | MXN 280,700 |
+
+To beat Odoo over 3 years, the cheapest case needs a reduction of about 4% and the most expensive about 43%; over 5 years, the most expensive needs about 29%. With the median reduction of `[R85]`, the custom design wins over 5 years in every case and over 3 years in the cheapest one. The studies measure programming tasks, while the use case point estimate also covers analysis, testing and deployment, so the reduction for the whole project is probably smaller than the task-level figures `[R86]`.
+
+**Conclusion.** At market costs and without AI assistants, buying Odoo is the better decision for three years and an uncertain one for five. If AI assistants reduce development effort by about a third, as one experiment found, the custom design becomes competitive, especially over five years; the evidence is not settled, so this is a sensitivity, not a result. Without that reduction, the custom design is clearly worth it only if UADY develops and maintains it with its own resources (its staff or students), so that the cost it pays in money is mostly hosting. Whether UADY can do that is a question for the client (asked on 2026-12-01, see the [meeting log](../../00-management/meetings.md#communications-with-the-client)).
 
 **Assumptions.** Odoo with one paid user, the administrator; store staff log in to the point of sale with a PIN `[R78]`. Loyverse with Employee management and Unlimited sales history at the higher price of its page `[R43]`. Regular prices, without first-year discounts. Loyverse and Odoo publish prices without taxes; for Shopify and eleventa it is not stated. eleventa with one device per store. The custom design's 5s in K1, K3 and K5 exist by design: the prototype is what demonstrates them, not a working system.
 
