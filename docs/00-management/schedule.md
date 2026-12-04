@@ -128,3 +128,22 @@ Total estimated: **35.5 h**; without the conditional task (T-41): **34.0 h**. T-
 | C — Fri 2026-12-04, end of day | Test results (T-40) complete | Cut **T-41**; the changes go to the results as recommendations |
 
 Cut order: **T-41 → T-38 (reduced to one commercial app) → T-33 (one store)**. A cut task is closed as *Cancelled* in the task log, with the reason.
+
+### Re-plan (2026-12-03)
+
+**Deviation.** The work planned for 2026-11-28 to 2026-12-01 was done from 2026-12-01 to 2026-12-03, so the plan above moved about two days. Checkpoint A was met on 2026-12-01 (summary sent to the client as preliminary). Checkpoint B was met on 2026-12-03 (three participants of group A confirmed), with the sessions moved to 2026-12-04 and 2026-12-05. T-33 (store visits) was cancelled; T-38 (hands-on trial of a commercial app) was replaced by the documentation review in the [market analysis](../02-research/results/market-analysis.md). The deadline (2026-12-09) does not change; the margin day is used up.
+
+| Day | Tasks | What only the author can do |
+|---|---|---|
+| Thu 2026-12-03 | T-36 v3 and its visual redesign *(done)*; T-37 protocol *(done)* and pilot | Try the test link; pilot session |
+| Fri 2026-12-04 | T-39 two sessions of group A | Run the sessions |
+| Sat 2026-12-05 | T-39 one session of group A and the two of group A2 | Run the sessions |
+| Sun 2026-12-06 | T-40 analysis and results; T-41 v3.1 *(conditional)* | Review the results |
+| Mon 2026-12-07 | T-42 summary of the three deliveries; T-43 lessons learned; T-45 slides | Write the lessons learned |
+| Tue 2026-12-08 | T-45 video, rubric map, PR and tag | Record the video; approve the PR |
+| Wed 2026-12-09 | Due date; margin only if something is late | — |
+
+| Checkpoint | Condition to go ahead | If not met |
+|---|---|---|
+| C — Sun 2026-12-06, end of day | Test results (T-40) complete | Cut **T-41**; the changes go to the results as recommendations |
+| D — Tue 2026-12-08, end of day | Video recorded and PR ready | Use 2026-12-09 to finish |
