@@ -12,7 +12,8 @@
     design/screens.md; tools/trace.py --check verifies it.
   - Products, sizes and prices come from the public catalog of Boutique Jaguares (June 2026);
     product codes, stock per branch, Interuady notes and the shift's sales are simulated.
-  - Facilitator panel: open with ?f in the URL (e.g. index.html?f). Annotations: ?f&notas.
+  - Facilitator panel: open with ?f or #f in the URL (e.g. index.html#f). Annotations: #f&notas.
+  - Test link for participants: index.html#prueba (the terminal rejects the first card attempt).
 -->
 <style>
 /* Visual design v3 (high fidelity). Calm, minimal, grouped surfaces; one accent (a vivid navy close to the
@@ -848,6 +849,7 @@ document.documentElement.dataset.theme = S.fac.theme;
 const qs = location.search + location.hash;
 if (/[?&#]f\b/.test(qs)) document.body.classList.add("fac");
 if (/notas/.test(qs)) document.body.classList.add("annot");
+if (/prueba/.test(qs)) S.fac.terminal = "reject-once"; // test link: the Clip terminal rejects the first card attempt (task TA-3)
 show("SCR-01");
 </script>
 </body>
