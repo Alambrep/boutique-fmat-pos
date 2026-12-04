@@ -129,15 +129,17 @@ Reference viewport for the low-fidelity prototype: **360 × 640 CSS px**, a smal
 | Segmented control | SCR-12 | Warehouse filter (CDU · Sociales · Matemáticas) | G-01 |
 | Bottom bar | Global | ≤ 3 destinations, icon **and** text label, current one marked with a bar and bold text | G-02, G-20 |
 
-## 4. Low-fidelity visual conventions
+## 4. Visual conventions
 
-Low fidelity is chosen on purpose: it is fast to change, puts less pressure on test participants and makes clear the work is unfinished `[R39]`.
+**v1 and v2: low fidelity.** Chosen on purpose: fast to change, less pressure on test participants, and clear that the work is unfinished `[R39]`. Grayscale only, no brand and no final icons; product photos as a gray box with an outline drawing; system font with body 16 px, titles 20 px and totals 28 px.
 
-| ID | Convention | Origin |
+**v3: high fidelity** (author's decision, 2026-12-03). v3 is the last iteration and the one tested with users, so it looks like a finished product. Trade-off: a prototype that looks finished may draw less criticism from participants `[R39]`; the test report states it as a limitation.
+
+| ID | Convention (v3) | Origin |
 |---|---|---|
-| G-17 | Grayscale only; no brand, no final icons. | `[R39]`; author's convention |
-| G-18 | Product photos are a gray box with an outline drawing of the product type — a stand-in for the real photo `[R39]`. Recognition by real photos is therefore **not** tested with this prototype. | CR-10 |
-| G-19 | System font; body text 16 px, titles 20 px, totals 28 px. Author's convention, not taken from a source. | NFR-10 |
+| G-17 | Light neutral background with white surfaces; one accent for primary actions, a deep navy, and a gold highlight for small marks (cart counter, current tab, confirmation ring), in the spirit of UADY's colors. The UADY and Boutique Jaguares logos are **not** used: the repository is public and the client's permission was not obtained. Dark mode exists; it is forced to light in the tests so every participant sees the same screens. | Author's decision; minimal style inspired by current mobile apps, without any company's logo, names or icons |
+| G-18 | Product photos are still an outline drawing of the product type, on a soft gold background with rounded corners. Recognition by real photos is **not** tested; similar products (e.g. the two pins) look the same. | CR-10; `[R39]` |
+| G-19 | System font; titles 26 px semibold with slightly tight letter spacing, body 16–17 px, secondary text in gray at 13–15 px, totals 28 px. Spacing on a 4/8 px scale; radii 12, 16 and 20 px; soft shadows; translucent blurred bars, sheets and dialogs; thin line icons in the style of Lucide (ISC license); transitions of 200–300 ms, ease-out, turned off with *reduce motion*. | Author's convention |
 | G-20 | Icons are always shown with a visible text label. | NFR-02; `[R37]` |
 | G-21 | Color is never the only way to convey state: selection, errors and status also change text, weight, border or shape. | WCAG 2.2 SC 1.4.1 `[R3]` |
 | G-22 | Text contrast at least 4.5:1. Measured values of the prototype palette are in §5. | NFR-10; WCAG 2.2 SC 1.4.3 `[R3]` |
@@ -146,7 +148,7 @@ Low fidelity is chosen on purpose: it is fast to change, puts less pressure on t
 
 | Check | Result | How |
 |---|---|---|
-| Contrast of the palette (G-22) | See [prototype README](prototype/v1/README.md#contrast) | Computed with the WCAG formula from the CSS colors |
+| Contrast of the palette (G-22) | v1: see [prototype README](prototype/v1/README.md#contrast); v3: see [prototype README](prototype/v3/README.md#contrast) | Computed with the WCAG formula from the CSS colors |
 | Touch targets (G-08) | See [prototype README](prototype/v1/README.md#checks) | Measured in the browser on every interactive element |
 | One primary action per screen (G-06) | See [screen catalogue](screens.md) | Design inspection |
 

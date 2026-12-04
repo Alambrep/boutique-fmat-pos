@@ -7,7 +7,7 @@ const url = 'file://' + process.argv[2], out = process.argv[3];
   await p.goto(url);
   const ids = ['SCR-01','SCR-02','SCR-03','SCR-04','SCR-05','SCR-06','SCR-07','SCR-08','SCR-09','SCR-10','SCR-11','SCR-12','SCR-15','SCR-16','SCR-17'];
   let small = [];
-  for (const id of ids) { await p.evaluate(i => window.demo(i), id); await p.waitForTimeout(150);
+  for (const id of ids) { await p.evaluate(i => window.demo(i), id); await p.waitForTimeout(450);
     small.push(...await p.evaluate(() => [...document.querySelectorAll('section.on button, section.on select, section.on input, #nav.on button')].filter(e => { const r = e.getBoundingClientRect(); return r.width && r.height && r.height < 48; }).map(e => e.textContent.trim().slice(0,25) || e.outerHTML.slice(0,40))));
     await p.screenshot({ path: `${out}/${id}.png` }); }
   console.log('below 48px:', [...new Set(small)].join(' | ') || 'none');

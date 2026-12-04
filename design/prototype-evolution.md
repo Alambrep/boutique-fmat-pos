@@ -41,8 +41,11 @@ In v3 the changes come **from the client**, not yet from users: the usability te
 | Accounts receivable: filter by status; the administrator records the UADY receipt number and marks the note as paid | Client: CR-24 (partly Q-09) | SCR-15, SCR-16 | FR-25, FR-41 |
 | Cash-up at the end of the shift: totals by payment method, cash counted and difference | Client: CR-23 | SCR-17 (new) | FR-42 |
 | Product registration removed | Client: CR-26 | SCR-13, SCR-14 (removed) | FR-04…FR-08, FR-34, FR-36 |
+| **Visual redesign: low → high fidelity**: light surfaces, navy accent and gold highlights, larger titles, translucent bars and sheets, line icons, short transitions, dark mode (forced to light in the tests) | Author, 2026-12-03 | All | NFR-09, NFR-10 (kept: 48 px targets, contrast ≥ 4.5:1, state not by color only) |
+| Sign-in note reworded: *La primera vez se requiere conexión a internet. Después, la aplicación funciona sin conexión.* | Author, review of the redesign | SCR-01 | FR-30 |
+| Status chip on its own line in the top bar; the product type bar fades at the right edge and keeps its position when a type is chosen | Author's review of the redesign on his phone and the AI assistant's review at 360 px | SCR-02 and every screen with a top bar | FR-29 |
 
-**Not changed:** the sale flow of v2 (catalog → summary → payment → saved), the offline behavior, the out-of-stock dialog, the lock screen and the visual style. The product pictures are still drawings, not photos.
+**Not changed:** the sale flow of v2 (catalog → summary → payment → saved), the offline behavior, the out-of-stock dialog and the lock screen. The product pictures are still drawings, not photos.
 
 ## What stays open for the next versions
 

@@ -1,6 +1,6 @@
 # Clickable prototype — version 3 (current)
 
-> **Task:** T-36 · **Rubric criteria (delivery 3):** 2, 3 · **Built:** 2026-12-03
+> **Task:** T-36 · **Rubric criteria (delivery 3):** 2, 3 · **Built:** 2026-12-03 (visual redesign the same day)
 >
 > Version 2 adapted to the client's answers of the [2026-11-27 call](../../../docs/00-management/meetings.md#2026-11-27-call--summary), with the real catalog of Boutique Jaguares and the card charge sent to the Clip terminal. What changed and why: [prototype evolution](../../prototype-evolution.md#changes-v2--v3).
 
@@ -37,3 +37,21 @@ Captured at 360 × 640 CSS px in their sample states.
 | One-item cash sale | 5 taps (NFR-03: ≤ 5) |
 | Touch targets ([`shots-v3.js`](../../../tools/prototype/shots-v3.js)) | 0 controls below 48 px on the 15 screens |
 | Requirements per screen | Match [`screens.md`](../../screens.md); `tools/trace.py --check` checks v3 |
+
+## Visual design
+
+High fidelity (author's decision, 2026-12-03; conventions G-17…G-19 of the [design guidelines](../../guidelines.md#4-visual-conventions)). Light by default; the facilitator panel can switch to the phone's setting or to dark.
+
+## Contrast
+
+Computed with the WCAG formula from the CSS colors (G-22: at least 4.5:1).
+
+| Text / background | Light | Dark |
+|---|---|---|
+| Secondary text on white surface | 6.33 | 6.94 |
+| Secondary text on gray surface | 5.67 | 5.69 |
+| Secondary text on darker gray (segmented control) | 5.14 | 4.63 |
+| White on navy (primary button) | 11.17 | 6.00 |
+| Navy on light background (links, secondary buttons) | 10.00 | 9.11 |
+| Navy on gold (cart counter) | 7.03 | 7.99 |
+| Error text on background | 5.16 | 7.53 |
