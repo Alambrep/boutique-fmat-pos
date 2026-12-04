@@ -134,6 +134,4 @@ The open questions and hypotheses were updated ([Q-xx](../../client/client-requi
 
 ## Planned
 
-| Planned for | With | Purpose | Instrument |
-|---|---|---|---|
-| 2026-12-03 | Professor (client) | Follow-up of the 2026-12-01 message: a visit to his cubicle or, if that is not possible, a short message in the same Teams thread. If there is no answer by 2026-12-04, work continues with the plan and the lack of answer is recorded here | One-page summary of the analysis (T-32) |
+No further meeting is planned. The 2026-12-01 message had no answer as of 2026-12-03; the author decided not to follow it up and to continue with the plan (prototype v3 and usability tests) without the client's comments.
