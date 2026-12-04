@@ -135,8 +135,8 @@ Cut order: **T-41 → T-38 (reduced to one commercial app) → T-33 (one store)*
 
 | Day | Tasks | What only the author can do |
 |---|---|---|
-| Thu 2026-12-03 | T-36 v3 and its visual redesign *(done)*; T-37 protocol *(done)* and pilot | Try the test link; pilot session |
-| Fri 2026-12-04 | T-39 two sessions of group A | Run the sessions |
+| Thu 2026-12-03 | T-36 v3 and its visual redesign *(done)*; T-37 protocol *(done)* | Try the test link *(done)* |
+| Fri 2026-12-04 | T-37 pilot; T-39 two sessions of group A | Pilot session; run the sessions |
 | Sat 2026-12-05 | T-39 one session of group A and the two of group A2 | Run the sessions |
 | Sun 2026-12-06 | T-40 analysis and results; T-41 v3.1 *(conditional)* | Review the results |
 | Mon 2026-12-07 | T-42 summary of the three deliveries; T-43 lessons learned; T-45 slides | Write the lessons learned |
