@@ -72,7 +72,7 @@ Estimates by the author; the pilot replaces them.
 ## 6. Procedure (facilitator script)
 
 1. **Before the session.** Remote (group A): a call on Discord or Microsoft Teams; the participant uses their own phone, camera off. Send the participants' link (`index.html#prueba`) only when the session starts. In person (group A2): the participant's phone if possible, otherwise the author's. Record the phone model.
-2. **Consent** ([`es/consentimiento.md`](es/consentimiento.md)), read aloud. Remote: before recording, ask whether the session's **audio and the shared phone screen** may be recorded; the answer is recorded at the start of the recording. In person: **audio only**. If the participant does not agree, notes only.
+2. **Consent** ([`es/consentimiento.md`](es/consentimiento.md)), read aloud. Remote: before recording, ask whether the session's **audio and the shared phone screen** may be recorded; the answer is recorded at the start of the recording. In person: **audio only**. Separately and optionally, ask whether the audio may be shared with the professor only, if he requests evidence for grading. If the participant does not agree to recording, notes only.
 3. **Pre-test questionnaire** ([`es/cuestionario-previo.md`](es/cuestionario-previo.md)).
 4. **Remote only:** the participant opens the link, shares the phone screen, and silences notifications.
 5. **Explanation and demonstration (≤ 2 min):** ask them to think aloud. The participant signs in as `luis` with password `1234`; show the sales screen, the search field, the product types and the status at the top; add one product, open *Cobrar*, and go back and remove it. Do not show any payment method.
@@ -148,4 +148,4 @@ Changes made after the pilot, listed before the first session:
 
 ## 10. Ethics and data
 
-Informed consent before starting, voluntary participation, codes instead of names, no recording without explicit consent. Recordings (audio, and the shared screen in remote sessions) are kept in the facilitator's private files and deleted once the analysis is finished; notes and transcripts use the participant's code only; no recording or transcript is added to the repository. Participants enter only the fictional data on the task cards.
+Informed consent before starting, voluntary participation, codes instead of names, no recording without explicit consent. Recordings (audio, and the shared screen in remote sessions) are kept in the facilitator's private files, never published, and deleted once the course grade is out. The audio of a session is shared with the professor only if he requests evidence for grading and the participant agreed to it separately; it is shared privately, never through a public link. Notes and transcripts use the participant's code only; no recording, transcript or link to one is added to the repository. Participants enter only the fictional data on the task cards.
