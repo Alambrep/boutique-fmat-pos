@@ -1,6 +1,6 @@
 # Proto-personas
 
-> **Task:** T-04 · **Rubric criterion:** 3 · **Status:** final — delivery 1
+> **Tasks:** T-04 (delivery 1), T-34 (delivery 3) · **Rubric criterion:** 3 · **Status:** delivery 1, revised in delivery 3 after the [2026-11-27 call](../00-management/meetings.md#2026-11-27-call--summary): each persona starts with a *Delivery 3* note, and §6 maps the client's two roles to the personas
 >
 > ⚠️ **These are proto-personas, not research-based personas.** They are built from the client's requirements (`CR`, `PRJ`) and the author's unvalidated [hypotheses](../02-research/hypotheses.md) (`H`). Names, genders and personal details are **fictional**, assigned without relation to skill level, and exist only to make the profiles easier to reason about. Every attribute is traced to its origin. They will be revised or replaced after the validation in delivery 2.
 
@@ -52,6 +52,8 @@ Profile of each user class, before turning them into proto-personas. Everything 
 
 ## 2. P-01 — Satellite seller (primary)
 
+> **Delivery 3 — store attendant.** The client describes one role that sells, the store attendant, at any of the three branches, CDU included `[CR-19, CR-20]`. The staff are students; at Matemáticas, a student who knows technology, so H-01 is refuted there and H-12 is partially validated (see the [hypotheses](../02-research/hypotheses.md)). Low digital skills stay a design condition because the brief asks for it `[PRJ-03]`, and the usability tests include, reported separately, people with less familiarity with digital technology.
+
 **Fictional name:** Luis · **Point of sale:** Sociales or Matemáticas warehouse, assumed to be points of sale `[H-15]`; Exact Sciences Campus assumed to correspond to Matemáticas `[Q-03]` · **Profile:** Social Sciences Campus or Exact Sciences Campus `[CR-03, CR-04]`
 
 | Attribute | Description | Origin |
@@ -84,6 +86,8 @@ Profile of each user class, before turning them into proto-personas. Everything 
 
 ## 3. P-02 — CDU inventory manager (primary)
 
+> **Delivery 3 — administrator.** The client's second role: controls the general inventory and the inventory of each branch, the catalog, the cash-ups and the administrative and accounting reports, and is at CDU `[CR-19, CR-20, CR-21, CR-23]`. Whether the administrator also sells at the CDU store was not discussed `[Q-17]`. P-02 takes over the accounts receivable tasks of P-03 (S-06).
+
 **Fictional name:** Daniela · **Location:** CDU (main warehouse) · **Profile:** CDU `[CR-01, CR-09]`
 
 | Attribute | Description | Origin |
@@ -112,6 +116,8 @@ Profile of each user class, before turning them into proto-personas. Everything 
 - A per-warehouse inventory view that reflects synchronized sales and shows when data is pending sync. `[CR-08, CR-15, PRJ-02]`
 
 ## 4. P-03 — Central Administration officer (secondary)
+
+> **Delivery 3 — retired as a user type.** The client describes no Central Administration user: there are two roles, store attendant and administrator `[CR-19]`, and the premise of Q-02 does not apply. P-03 is kept for the record of deliveries 1 and 2; its tasks pass to P-02.
 
 **Fictional name:** Martha · **Location:** Central Administration · **Profile:** Central Administration `[CR-02]`
 
@@ -150,3 +156,13 @@ Profile of each user class, before turning them into proto-personas. Everything 
 The CDU profile maps only to P-02 on the assumption that the person who manages inventory also sells at CDU `[H-17]`. If CDU has a separate front-desk seller, that person matches P-01 but would receive modify permissions through the CDU profile `[CR-01]`; this would require either a fifth profile or restricting the CDU sales screen, to be discussed with the client (Q-11, Q-17).
 
 All four client profiles are covered. P-01 represents both satellite profiles because they have identical permissions `[CR-03, CR-04]`; this will be revisited if validation shows different contexts at each point.
+
+## 6. Delivery 3: roles described by the client
+
+| Client role `[CR-19]` | Where | Proto-persona | Change from delivery 1 |
+|---|---|---|---|
+| Store attendant (point of sale, operational part) | CDU, Sociales, Matemáticas `[CR-20]` | P-01 | Now also at CDU; staff are students `[H-01, H-12]` |
+| Administrator (inventory, catalog, cash-ups, reports) | CDU `[CR-21, CR-23]` | P-02 | Also reviews accounts receivable, formerly P-03 |
+| — | — | P-03 | Retired: no Central Administration user |
+
+The four client profiles of §5 (CR-01…CR-04) are replaced by these two roles. The requirements follow the same change ([functional requirements](../04-requirements/functional-requirements.md), [change log](../04-requirements/changes.md)).

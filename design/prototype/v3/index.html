@@ -1,0 +1,856 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boutique Jaguares — prototipo v3</title>
+<!--
+  Clickable prototype, version 3 (T-36). Changes from v2 are listed in design/prototype-evolution.md.
+  - One self-contained file: no libraries, no fonts, no network. Opens offline.
+  - UI text in Spanish (NFR-12); code and comments in English.
+  - Screens are the <section> elements with id SCR-xx. Their data-reqs attribute must match
+    design/screens.md; tools/trace.py --check verifies it.
+  - Products, sizes and prices come from the public catalog of Boutique Jaguares (June 2026);
+    product codes, stock per branch, Interuady notes and the shift's sales are simulated.
+  - Facilitator panel: open with ?f or #f in the URL (e.g. index.html#f). Annotations: #f&notas.
+  - Test link for participants: index.html#prueba (the terminal rejects the first card attempt).
+-->
+<style>
+/* Visual design v3 (high fidelity). Calm, minimal, grouped surfaces; one accent (a vivid navy close to the
+   Boutique Jaguares catalog); system font; 8 px spacing scale; radii 12/16/20; soft shadows; translucent
+   blurred bars and sheets; 200–300 ms ease-out motion, off with prefers-reduced-motion.
+   Icons: thin line icons in the style of Lucide (ISC license), drawn inline. */
+:root{
+  --page:#f2f2f5; --surface:#fff; --surface2:#f2f2f5; --surface3:#e7e7ec;
+  --ink:#1d1d1f; --ink2:#5f5f66; --hair:rgba(60,60,67,.14);
+  --accent:#1f3580; --accent-ink:#1f3580; --on-accent:#fff; --accent-tint:rgba(31,53,128,.09); --gold:#d8a935; --on-gold:#17224d; --gold-tint:rgba(216,169,53,.20);
+  --danger:#c4261d; --glass:rgba(250,250,252,.72); --glass2:rgba(250,250,252,.9); --scrim:rgba(0,0,0,.28);
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(0,0,0,.06);
+  --shadow-up:0 -1px 0 var(--hair),0 -8px 24px rgba(0,0,0,.04);
+  --r1:12px; --r2:16px; --r3:20px; --ease:cubic-bezier(.2,.8,.2,1);
+  color-scheme:light;
+}
+:root[data-theme=dark]{
+  --page:#000; --surface:#1c1c1e; --surface2:#2c2c2e; --surface3:#3a3a3c;
+  --ink:#f5f5f7; --ink2:#a5a5ab; --hair:rgba(235,235,245,.16);
+  --accent:#3a5bc7; --accent-ink:#a9bbff; --on-accent:#fff; --accent-tint:rgba(110,140,255,.18); --gold:#e3b544; --on-gold:#17224d; --gold-tint:rgba(227,181,68,.22);
+  --danger:#ff6b61; --glass:rgba(28,28,30,.72); --glass2:rgba(36,36,38,.92); --scrim:rgba(0,0,0,.5);
+  --shadow:0 1px 2px rgba(0,0,0,.3); --shadow-up:0 -1px 0 var(--hair);
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){:root[data-theme=auto]{
+  --page:#000; --surface:#1c1c1e; --surface2:#2c2c2e; --surface3:#3a3a3c;
+  --ink:#f5f5f7; --ink2:#a5a5ab; --hair:rgba(235,235,245,.16);
+  --accent:#3a5bc7; --accent-ink:#a9bbff; --on-accent:#fff; --accent-tint:rgba(110,140,255,.18); --gold:#e3b544; --on-gold:#17224d; --gold-tint:rgba(227,181,68,.22);
+  --danger:#ff6b61; --glass:rgba(28,28,30,.72); --glass2:rgba(36,36,38,.92); --scrim:rgba(0,0,0,.5);
+  --shadow:0 1px 2px rgba(0,0,0,.3); --shadow-up:0 -1px 0 var(--hair); color-scheme:dark}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font:16px/1.45 -apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--page);-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+button{transition:transform .2s var(--ease),opacity .2s var(--ease),background-color .2s var(--ease),box-shadow .2s var(--ease)}
+button:active{transform:scale(.97);opacity:.85}
+:focus-visible{outline:3px solid var(--accent-ink);outline-offset:2px}
+#app{position:relative;max-width:430px;height:100vh;height:100dvh;margin:0 auto;background:var(--page);display:flex;flex-direction:column;overflow:hidden}
+@media (min-width:600px){body{background:var(--surface3)}#app{height:780px;margin:32px auto;border-radius:36px;box-shadow:0 30px 80px rgba(0,0,0,.18),0 0 0 1px var(--hair)}}
+
+/* screens and motion */
+.screen{display:none;flex:1;flex-direction:column;min-height:0}
+.screen.on{display:flex}
+.screen.enter .content{animation:enter .26s var(--ease)}
+@keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* top bar: translucent, sticky inside the scroll area */
+.content{flex:1;overflow-y:auto;padding:0 16px 24px;-webkit-overflow-scrolling:touch}
+.top{text-align:left;position:sticky;top:0;z-index:5;margin:0 -16px 16px;padding:12px 16px 12px;background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 1px 0 var(--hair)}
+.top .row{display:flex;align-items:center;gap:8px}
+.top h1{font-size:26px;font-weight:700;letter-spacing:-.022em;margin:0;flex:1;line-height:1.15}
+.top .row+.row{flex-direction:column;align-items:flex-start;gap:6px}
+.top .sub{font-size:14px;color:var(--ink2);flex:1 0 auto;white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;border-radius:999px;padding:4px 10px;white-space:nowrap;background:var(--surface2);border:1.5px solid transparent}
+.chip.off{border:1.5px dashed var(--ink2);background:transparent}
+.chip .dot{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--ink2)}
+.chip.ok .dot{background:var(--accent-ink);border-color:var(--accent-ink)}
+
+/* sign-in brand band (name in text; no logo) */
+#SCR-01 .top{background:var(--accent);color:var(--on-accent);box-shadow:inset 0 -4px 0 var(--gold);padding:28px 16px 24px;margin-bottom:24px}
+#SCR-01 .top h1{font-size:30px}
+/* action area */
+.actions{padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:var(--shadow-up)}
+
+/* buttons */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;border:0;border-radius:var(--r1);background:var(--accent);color:var(--on-accent);font-size:17px;font-weight:600;letter-spacing:-.01em;padding:8px 16px;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.btn.sec{background:var(--accent-tint);color:var(--accent-ink);box-shadow:none}
+.btn.dis{background:var(--surface3);color:var(--ink2);box-shadow:none;outline:1.5px dashed var(--ink2);outline-offset:-5px}
+.btn+.btn{margin-top:8px}
+.link{min-height:48px;min-width:48px;border:0;background:none;color:var(--accent-ink);font-size:16px;font-weight:500;padding:8px 0;cursor:pointer;text-align:left}
+.iconbtn{min-height:48px;min-width:56px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;border-radius:var(--r1);background:var(--surface2);color:var(--ink);font-size:11px;font-weight:500;padding:4px 8px;cursor:pointer}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+
+/* fields */
+.field{margin:0 0 16px}
+.field label{display:block;font-size:15px;font-weight:600;margin:0 0 6px}
+.field input,.field select,.searchrow input{width:100%;min-height:48px;border:1.5px solid transparent;border-radius:var(--r1);padding:10px 14px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--hair);font-size:17px;transition:box-shadow .2s var(--ease),border-color .2s var(--ease)}
+.field select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' stroke='%236e6e73' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:40px}
+.field input:focus,.field select:focus,.searchrow input:focus{outline:none;border-color:var(--accent-ink);box-shadow:0 0 0 4px var(--accent-tint)}
+.field.invalid input,.field.invalid select{border:2px solid var(--danger)}
+.field .msg{display:none;margin-top:6px;font-size:15px;font-weight:600;color:var(--danger)}
+.field.invalid .msg{display:flex;gap:6px;align-items:flex-start}
+.field.invalid .msg::before{content:"";flex:0 0 18px;height:18px;margin-top:2px;background:currentColor;-webkit-mask:var(--ic-alert) center/contain no-repeat;mask:var(--ic-alert) center/contain no-repeat}
+::placeholder{color:var(--ink2);opacity:1}
+.searchrow{display:flex;gap:8px;margin-bottom:12px}
+.searchrow input{flex:1;padding-left:42px;background:var(--surface) no-repeat 14px center/18px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' stroke='%236e6e73' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E")}
+.searchrow .iconbtn{background:var(--surface);box-shadow:inset 0 0 0 1px var(--hair)}
+
+/* catalog */
+.cats{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 16px;padding:0 48px 2px 16px;scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 48px),transparent)}
+.cats::-webkit-scrollbar{display:none}
+.cats button{flex:0 0 auto;min-height:48px;border:0;border-radius:999px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--hair);padding:6px 16px;font-size:15px;font-weight:500;cursor:pointer;white-space:nowrap}
+.cats button.cur{background:var(--accent);color:var(--on-accent);font-weight:700;box-shadow:none}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{position:relative;border:0;border-radius:var(--r2);background:var(--surface);padding:8px 8px 12px;text-align:left;cursor:pointer;min-height:48px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:2px}
+.card .ph{height:96px;background:linear-gradient(160deg,var(--gold-tint),var(--surface2) 70%);border-radius:var(--r1);display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.card .ph svg,.line .ph svg{fill:none;stroke:var(--accent-ink);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.card .ph svg{width:58px;height:58px}
+.card .nm{font-weight:600;font-size:15px;line-height:1.25;padding:0 4px}
+.card .pr{font-size:17px;font-weight:700;padding:0 4px;letter-spacing:-.01em}
+.card .cd{font-size:12px;color:var(--ink2);padding:0 4px}
+.av{display:inline-block;align-self:flex-start;font-size:12px;font-weight:600;border-radius:999px;padding:2px 8px;margin:4px 4px 0;background:var(--surface2);color:var(--ink2)}
+.av.out{text-decoration:line-through;background:transparent;box-shadow:inset 0 0 0 1px var(--ink2)}
+.card .cnt{position:absolute;top:12px;right:12px;background:var(--gold);color:var(--on-gold);border-radius:999px;padding:2px 10px;font-size:14px;font-weight:700;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.cartbar{display:flex;align-items:center;gap:12px}
+.cartbar .sum{flex:1;font-size:14px;color:var(--ink2);line-height:1.3}
+.cartbar .sum b{font-size:22px;color:var(--ink);letter-spacing:-.02em}
+.cartbar .btn{width:auto;flex:0 0 48%}
+
+/* lists, totals */
+.line{display:flex;gap:12px;align-items:center;background:var(--surface);border-radius:var(--r2);padding:12px;margin-bottom:8px;box-shadow:var(--shadow)}
+.line .ph{width:52px;height:52px;background:linear-gradient(160deg,var(--gold-tint),var(--surface2) 70%);border-radius:var(--r1);flex:0 0 52px;display:flex;align-items:center;justify-content:center}
+.line .ph svg{width:36px;height:36px}
+.line .info{flex:1;min-width:0;font-size:15px}
+.line .info .s{font-size:14px;color:var(--ink2)}
+.line .link{min-height:48px;padding:0}
+.stepper{display:flex;align-items:center;gap:6px}
+.stepper button{width:48px;height:48px;border:0;border-radius:50%;background:var(--surface2);font-size:22px;font-weight:500;cursor:pointer}
+.stepper span{min-width:24px;text-align:center;font-size:17px;font-weight:600}
+.total{display:flex;justify-content:space-between;align-items:baseline;font-size:17px;color:var(--ink2);margin:12px 0}
+.total b{font-size:28px;color:var(--ink);letter-spacing:-.025em}
+.content>.total{background:var(--surface);border-radius:var(--r2);padding:14px 16px;margin:8px 0;box-shadow:var(--shadow)}
+.big{font-size:28px;font-weight:700;letter-spacing:-.025em}
+.note,.warn{position:relative;border-radius:var(--r2);padding:14px 16px 14px 46px;margin:12px 0;font-size:15px;background:var(--surface);box-shadow:var(--shadow)}
+.note::before,.warn::before{content:"";position:absolute;left:16px;top:15px;width:20px;height:20px;background:var(--ink2);-webkit-mask:var(--ic-info) center/contain no-repeat;mask:var(--ic-info) center/contain no-repeat}
+.warn{background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--ink),var(--shadow)}
+.warn::before{background:var(--ink);-webkit-mask-image:var(--ic-alert);mask-image:var(--ic-alert)}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 16px}
+.quick button{min-height:48px;flex:1 1 30%;border:0;border-radius:999px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--hair);font-weight:600;cursor:pointer}
+.paygrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.paygrid .opt{justify-content:center;margin:0;padding:8px 4px;font-size:16px;text-align:center;background:var(--accent-tint);color:var(--accent-ink);box-shadow:none}
+.actions .total{margin:0 0 8px}
+.actions p{color:var(--ink)}
+.counter{font-size:15px;margin:0 0 8px;font-weight:600;text-align:center}
+.ok-mark{width:88px;height:88px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:24px auto 16px;font-size:44px;font-weight:600;background:var(--accent);color:var(--on-accent);box-shadow:0 0 0 6px var(--gold-tint),0 10px 30px var(--accent-tint);animation:pop .35s var(--ease)}
+.ok-mark svg.i{width:40px;height:40px}
+#SCR-11 .ok-mark{background:var(--surface2);color:var(--ink);box-shadow:none}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.center{text-align:center}
+
+/* bottom navigation */
+.nav{display:none;background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 -1px 0 var(--hair);padding-bottom:env(safe-area-inset-bottom,0px)}
+.nav.on{display:flex}
+.nav button{flex:1;min-height:56px;border:0;background:transparent;color:var(--ink2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;font-weight:500;cursor:pointer;position:relative}
+.nav button.cur{color:var(--accent-ink);font-weight:700}
+.nav button.cur::after{content:"";position:absolute;top:0;left:30%;right:30%;height:3px;border-radius:0 0 3px 3px;background:var(--gold)}
+
+/* overlays */
+.overlay{display:none;position:absolute;inset:0;background:var(--scrim);z-index:20;flex-direction:column;justify-content:flex-end}
+.overlay.on{display:flex;animation:fade .22s var(--ease)}
+@keyframes fade{from{opacity:0}}
+.overlay.center-dlg{justify-content:center;padding:24px}
+.sheet{background:var(--glass2);-webkit-backdrop-filter:saturate(180%) blur(24px);backdrop-filter:saturate(180%) blur(24px);border-radius:var(--r3) var(--r3) 0 0;padding:8px 16px calc(16px + env(safe-area-inset-bottom,0px));max-height:85%;overflow:auto;box-shadow:0 -10px 40px rgba(0,0,0,.12);animation:up .28s var(--ease)}
+.sheet::before{content:"";display:block;width:36px;height:5px;border-radius:3px;background:var(--surface3);margin:0 auto 12px}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+.dialog{background:var(--glass2);-webkit-backdrop-filter:saturate(180%) blur(24px);backdrop-filter:saturate(180%) blur(24px);border-radius:var(--r3);padding:24px 20px 20px;box-shadow:0 20px 60px rgba(0,0,0,.2);animation:zoom .24s var(--ease)}
+@keyframes zoom{from{transform:scale(.95);opacity:0}to{transform:none;opacity:1}}
+.dialog h2,.sheet h2{font-size:20px;font-weight:700;letter-spacing:-.015em;margin:0 0 8px}
+.dialog p{color:var(--ink2);margin:0 0 16px}
+.dialog p b{color:var(--ink)}
+.opt{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:56px;border:0;border-radius:var(--r1);background:var(--surface);box-shadow:var(--shadow);padding:8px 16px;margin-bottom:8px;font-size:17px;font-weight:500;cursor:pointer;text-align:left}
+.opt .av{margin:0}
+.seg{display:flex;gap:2px;background:var(--surface3);border-radius:var(--r1);padding:3px;margin-bottom:12px}
+.seg button{flex:1;min-height:48px;border:0;border-radius:10px;background:transparent;font-size:14px;font-weight:500;line-height:1.2;cursor:pointer}
+.seg button.cur{background:var(--surface);font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+
+/* tables, rows, details */
+.tablewrap{overflow-x:auto;background:var(--surface);border-radius:var(--r2);box-shadow:var(--shadow)}
+table{border-collapse:collapse;font-size:14px;min-width:760px}
+th,td{padding:10px 12px;text-align:left;white-space:nowrap}
+td{border-top:1px solid var(--hair)}
+th{font-size:12px;font-weight:600;color:var(--ink2);background:var(--surface)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.flag td{font-weight:700}
+tr.flag td:first-child::before{content:"⚠ "}
+.rowbtn{display:block;width:100%;text-align:left;border:0;border-radius:var(--r2);background:var(--surface);box-shadow:var(--shadow);padding:14px 40px 14px 16px;margin-bottom:8px;cursor:pointer;position:relative}
+.rowbtn::after{content:"";position:absolute;right:14px;top:50%;width:18px;height:18px;margin-top:-9px;background:var(--ink2);-webkit-mask:var(--ic-chev) center/contain no-repeat;mask:var(--ic-chev) center/contain no-repeat}
+.rowbtn .top2{display:flex;justify-content:space-between;gap:8px;font-weight:600}
+.rowbtn .s{font-size:14px;color:var(--ink2);margin-top:2px}
+dl{margin:0 0 12px;background:var(--surface);border-radius:var(--r2);padding:4px 16px 12px;box-shadow:var(--shadow)}
+dt{font-size:13px;color:var(--ink2);margin-top:12px}dd{margin:0;font-weight:600}
+.ticket{background:var(--surface);border-radius:var(--r2);box-shadow:var(--shadow);padding:20px 16px;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:13px;line-height:1.55}
+.tag{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:1px 8px;box-shadow:inset 0 0 0 1px var(--ink2);color:var(--ink2)}
+.tag.paid{background:var(--accent);color:var(--on-accent);box-shadow:none}
+.toast{position:absolute;left:16px;right:16px;bottom:92px;background:rgba(29,29,31,.86);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);color:#fff;border-radius:var(--r2);padding:14px 16px;z-index:30;display:none;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.toast.on{display:block;animation:up .25s var(--ease)}
+.camera{background:#111;color:#fff;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center}
+.camera .frame{width:80%;height:120px;border:3px solid rgba(255,255,255,.8);border-radius:var(--r2)}
+.camera .btn.sec{background:rgba(255,255,255,.14);color:#fff}
+.wait{width:56px;height:56px;border:5px solid var(--surface3);border-top-color:var(--accent-ink);border-radius:50%;margin:24px auto;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* facilitator panel and annotations (not seen by participants) */
+.ann{display:none;font:12px/1.35 ui-monospace,Menlo,Consolas,monospace;border:1px dashed var(--ink2);border-radius:8px;background:var(--surface);padding:4px 8px;margin:8px 16px 0}
+body.annot .ann{display:block}
+#fac{display:none;position:fixed;right:8px;top:40%;z-index:50;font-size:14px}
+body.fac #fac{display:block}
+#fac>.iconbtn{background:var(--glass);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:var(--shadow);font-size:15px;font-weight:700}
+#facpanel{display:none;background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(24px);backdrop-filter:saturate(180%) blur(24px);border-radius:var(--r2);padding:12px;width:260px;max-height:90vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.2);margin-top:8px}
+#facpanel.on{display:block}
+#facpanel label{display:block;margin:6px 0}
+#facpanel select{width:100%;min-height:36px;border-radius:8px;border:1px solid var(--hair);background:var(--surface)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:root{
+  --ic-alert:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3'/%3E%3Cpath d='M12 9v4M12 17h.01'/%3E%3C/svg%3E");
+  --ic-info:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 16v-4M12 8h.01'/%3E%3C/svg%3E");
+  --ic-chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E");
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.wait{border-style:dashed}}
+</style>
+</head>
+<body>
+<div id="app">
+
+<section class="screen" id="SCR-01" data-title="Iniciar sesión" data-reqs="FR-01 FR-02 FR-30 NFR-12" data-notes="Quién crea las cuentas y si son personales: pendiente (Q-11)."></section>
+<section class="screen" id="SCR-02" data-title="Vender" data-reqs="FR-03 FR-13 FR-14 FR-15 FR-27 FR-28 FR-29 FR-31 NFR-02 NFR-03 NFR-09 NFR-11 NFR-25" data-notes="Catálogo de Boutique Jaguares (junio de 2026); existencias simuladas."></section>
+<section class="screen" id="SCR-04" data-title="Resumen de la venta" data-reqs="FR-16 FR-17 FR-33 NFR-03 NFR-11 NFR-28" data-notes=""></section>
+<section class="screen" id="SCR-05" data-title="Pago en efectivo" data-reqs="FR-18 FR-22 NFR-03 NFR-04" data-notes=""></section>
+<section class="screen" id="SCR-06" data-title="Cobro con tarjeta en la terminal Clip" data-reqs="FR-19 FR-22 FR-40 NFR-21" data-notes="Respuesta de la terminal simulada (panel del facilitador). Modelo de la terminal: por confirmar."></section>
+<section class="screen" id="SCR-07" data-title="Pago con Interuady" data-reqs="FR-20 FR-21 FR-39 NFR-06 NFR-07 NFR-22" data-notes="Sin C.P. (CR-25). Dependencias: lista de ejemplo (DI-08). Texto del aviso de privacidad: lo proporciona la UADY."></section>
+<section class="screen" id="SCR-09" data-title="Venta guardada" data-reqs="FR-22 FR-23 FR-24 FR-29 NFR-02 NFR-17" data-notes=""></section>
+<section class="screen" id="SCR-10" data-title="Ticket" data-reqs="FR-23 FR-38" data-notes="Desglose de IVA y facturación: pendiente (Q-05)."></section>
+<section class="screen" id="SCR-11" data-title="Teléfono bloqueado" data-reqs="FR-30 FR-35 NFR-19" data-notes="Tiempo de bloqueo por inactividad: por confirmar (Q-11)."></section>
+<section class="screen" id="SCR-12" data-title="Inventario" data-reqs="FR-09 FR-10 FR-11 FR-12" data-notes="Alta y edición de productos: fuera del prototipo v3 (CR-26). Vista de escritorio (FR-37) no prototipada."></section>
+<section class="screen" id="SCR-15" data-title="Cuentas por cobrar" data-reqs="FR-25 NFR-27" data-notes=""></section>
+<section class="screen" id="SCR-16" data-title="Detalle de la nota" data-reqs="FR-24 FR-26 FR-41 NFR-20" data-notes="Quién marca las notas como pagadas: supuesto (Q-09)."></section>
+<section class="screen" id="SCR-17" data-title="Corte de caja" data-reqs="FR-42" data-notes="Fondo de caja inicial: no definido; se compara solo el efectivo de las ventas."></section>
+
+<nav class="nav" id="nav" aria-label="Secciones"></nav>
+
+<section class="screen overlay" id="SCR-03" data-title="Elegir talla" data-reqs="FR-13 FR-31 NFR-09" data-notes="" role="dialog" aria-modal="true"></section>
+<section class="screen overlay center-dlg" id="SCR-08" data-title="Producto agotado" data-reqs="FR-12 FR-32 NFR-07" data-notes="" role="alertdialog" aria-modal="true"></section>
+<div class="overlay center-dlg" id="dlg" role="dialog" aria-modal="true"></div>
+<div class="overlay" id="cam" role="dialog" aria-modal="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<div id="fac"><button class="iconbtn" data-act="facToggle" aria-label="Panel del facilitador">F</button><div id="facpanel"></div></div>
+
+<script>
+"use strict";
+/* ---------------------------------------------------------------- data
+   Products, sizes and prices: public catalog of Boutique Jaguares, June 2026 (client/catalog-boutique-jaguares.md).
+   Codes, stock per branch, notes and shift sales: simulated sample data. */
+const WH = ["CDU", "Sociales", "Exactas"];
+const WHL = {CDU: "CDU", Sociales: "Ciencias Sociales", Exactas: "Ciencias Exactas"};
+const WHF = {CDU: "Centro Deportivo Universitario", Sociales: "Campus de Ciencias Sociales, Económicas-Administrativas y Humanidades", Exactas: "Campus de Ciencias Exactas e Ingeniería"};
+const PROFILES = {
+  att_soc: {name: "Encargado · Ciencias Sociales", role: "att", point: "Sociales", start: "SCR-02"},
+  att_exa: {name: "Encargado · Ciencias Exactas", role: "att", point: "Exactas", start: "SCR-02"},
+  att_cdu: {name: "Encargado · CDU", role: "att", point: "CDU", start: "SCR-02"},
+  admin:   {name: "Administrador (CDU)", role: "admin", point: "CDU", start: "SCR-12"}
+};
+const NAMES = {luis: "att_soc", daniela: "admin"};
+const UNITS = ["Facultad de Matemáticas", "Facultad de Ingeniería", "Facultad de Medicina", "Rectoría", "Otra"];
+const LOW = 3; // "quedan pocos" threshold, set by the administrator (FR-31); sample value
+const SYNCED = {CDU: "ahora", Sociales: "hace 15 min", Exactas: "hace 2 h"};
+const CATS = [["all", "Todo"], ["Playeras", "Playeras y polos"], ["Chamarras", "Chamarras"], ["Shorts", "Shorts y pants"], ["Tenis", "Tenis"], ["Peluches", "Peluches"], ["Accesorios", "Accesorios"]];
+const SZ = {"2XS": "00", XS: "01", S: "02", M: "03", L: "04", XL: "05", "2XL": "06", "3XL": "07", "L (36–38)": "04", "24": "24", "25": "25", "26": "26", "27": "27", "28": "28", "": "00"};
+const C = ["XS", "S", "M", "L", "XL"], C6 = [...C, "2XL"];
+// [id, name, type, icon, brand, price, sizes]
+const CATALOG = [
+  ["jag-azul", "Playera Jaguar Azul", "Playeras", "tshirt", "Spiro", 350, C6],
+  ["jag-blanca", "Playera Jaguar Blanca", "Playeras", "tshirt", "Spiro", 350, C6],
+  ["aniv104", "Playera UADY 104° Aniversario", "Playeras", "tshirt", "Spiro", 350, [...C6, "3XL"]],
+  ["aniv103", "Playera UADY 103° Aniversario", "Playeras", "tshirt", "Spiro", 350, ["L", "XL"]],
+  ["aniv102", "Playera UADY 102° Aniversario", "Playeras", "tshirt", "Spiro", 300, ["XS", "S", "M", "L"]],
+  ["aniv98", "Playera UADY 98° Aniversario", "Playeras", "tshirt", "Spiro", 150, ["2XS", "XL", "2XL"]],
+  ["caminata", "Playera Caminata Salud", "Playeras", "tshirt", "Spiro", 250, ["XL"]],
+  ["campus-soc", "Playera Campus de Ciencias Sociales", "Playeras", "tshirt", "Spiro", 250, ["M", "L", "XL"]],
+  ["joma", "Playera Joma", "Playeras", "tshirt", "Joma", 150, C],
+  ["orgullo-alg", "Playera Orgullo Algodón", "Playeras", "tshirt", "—", 80, ["M", "L"]],
+  ["orgullo-dry", "Playera Orgullo Dryfit", "Playeras", "tshirt", "—", 100, ["M"]],
+  ["polo-azul", "Polo Jaguar Azul", "Playeras", "polo", "Spiro", 400, C6],
+  ["polo-blanca", "Polo Jaguar Blanca", "Playeras", "polo", "Spiro", 400, C6],
+  ["tank-blanca", "Tank Top Blanca", "Playeras", "tank", "Spiro", 300, C],
+  ["tank-azul", "Tank Top Azul", "Playeras", "tank", "Spiro", 300, C],
+  ["rompevientos", "Rompevientos Jaguar", "Chamarras", "jacket", "Spiro", 500, C6],
+  ["chamarra", "Chamarra UADY", "Chamarras", "jacket", "Spiro", 500, ["M"]],
+  ["chaleco", "Chaleco Algodón UADY gris", "Chamarras", "vest", "Spiro", 280, ["S", "M", "XL"]],
+  ["short-uady", "Short UADY", "Shorts", "shorts", "Spiro", 200, ["M", "L", "XL"]],
+  ["short-negro", "Short Jaguar Negro", "Shorts", "shorts", "Spiro", 280, ["S", "M", "L", "XL"]],
+  ["short-azul", "Short Jaguar Azul", "Shorts", "shorts", "Spiro", 280, ["S", "M", "L", "XL"]],
+  ["pants", "Pants Jaguar", "Shorts", "pants", "Spiro", 250, ["L (36–38)"]],
+  ["tenis-blanco", "Tenis UADY Blanco", "Tenis", "shoe", "—", 400, ["24", "25", "26", "27", "28"]],
+  ["tenis-azul", "Tenis UADY Azul", "Tenis", "shoe", "—", 400, ["24", "25", "26", "27", "28"]],
+  ["balam-med", "Balam Mediano", "Peluches", "plush", "—", 200, [""]],
+  ["balam-llav", "Balam llavero", "Peluches", "plush", "—", 150, [""]],
+  ["pin-uady", "Pin UADY", "Accesorios", "pin", "—", 100, [""]],
+  ["pin-jaguar", "Pin Jaguar", "Accesorios", "pin", "—", 100, [""]],
+  ["llavero", "Llavero UADY", "Accesorios", "key", "—", 140, [""]],
+  ["abanico-jag", "Abanico Jaguar UADY", "Accesorios", "fan", "—", 200, [""]],
+  ["abanico-filey", "Abanico FILEY", "Accesorios", "fan", "—", 150, [""]],
+  ["mochila", "Mochila Jaguar", "Accesorios", "bag", "—", 450, [""]],
+  ["bandera", "Bandera UADY", "Accesorios", "flag", "—", 500, [""]]
+];
+// Simulated stock: deterministic, larger at CDU; a few zeros and low values on purpose.
+function simStock(i, j) {
+  const base = (i * 7 + j * 5) % 9;
+  return {CDU: 8 + ((i * 3 + j * 4) % 12), Sociales: base, Exactas: (i * 5 + j * 3 + 2) % 7};
+}
+function seed() {
+  return CATALOG.map(([id, name, type, icon, brand, price, sizes], i) => ({id, name, type, icon, supplier: brand, cost: null, price,
+    variants: sizes.map((z, j) => ({code: "P" + String(i + 1).padStart(2, "0") + (SZ[z] || "00"), size: z, stock: simStock(i, j)}))}));
+}
+function seedFix(groups) {
+  const v = (g, z) => groups.find(x => x.id === g).variants.find(x => x.size === z);
+  v("jag-azul", "M").stock.Sociales = 6; v("jag-azul", "L").stock.Sociales = 4;  // task TA-1 / TA-3
+  v("short-uady", "XL").stock.Sociales = 0;                                       // out of stock (SCR-08)
+  v("polo-blanca", "L").stock.Exactas = -1; v("polo-blanca", "L").flag = {Exactas: "Se vendió con existencias en 0"};
+  groups.find(x => x.id === "balam-med").variants[0].stock.Sociales = 2;          // "quedan pocos"
+  groups.find(x => x.id === "pin-uady").variants[0].stock.Sociales = 12;
+  return groups;
+}
+function seedNotes() {
+  return [
+    {id: "N-0001", date: "2026-11-12", point: "Sociales", unit: "Facultad de Ingeniería", req: "Persona Ejemplo A", status: "paid", receipt: "R-ejemplo-118", paidOn: "2026-11-25", paidBy: "Daniela", lines: [{name: "Polo Jaguar Blanca M", qty: 5, price: 400}]},
+    {id: "N-0002", date: "2026-11-19", point: "CDU", unit: "Facultad de Medicina", req: "Persona Ejemplo B", status: "pending", lines: [{name: "Pin UADY", qty: 10, price: 100}]},
+    {id: "N-0003", date: "2026-11-27", point: "Exactas", unit: "Facultad de Ingeniería", req: "Persona Ejemplo C", status: "pending", lines: [{name: "Playera Jaguar Azul M", qty: 3, price: 350}]}
+  ];
+}
+// Sales of the current shift before the session starts (for the cash-up, FR-42): sample data.
+const SHIFT0 = [{method: "cash", total: 500}, {method: "card", total: 350}, {method: "iu", total: 1200}];
+
+/* ---------------------------------------------------------------- state */
+let S;
+function reset(keepFac) {
+  const def = {profile: "att_soc", online: false, printer: false, scanner: false, terminal: "approve", theme: "light"};
+  const fac = keepFac && S ? S.fac : def;
+  S = {user: null, profile: null, groups: seedFix(seed()), notes: seedNotes(), cart: [], queue: [], sales: 0, last: null, shift: SHIFT0.map(x => ({...x})),
+       hints: {}, q: "", cat: "all", sheet: null, pending: null, cash: "", iu: {unit: "", other: "", req: ""}, iuTried: false,
+       card: null, cardTries: 0, wh: "all", invQ: "", arUnit: "", arPeriod: "all", arStatus: "all", note: null, receipt: "", rcTried: false,
+       counted: "", stack: [], cur: null, lockedUser: null, fac};
+}
+
+/* ---------------------------------------------------------------- helpers */
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const money = n => (n < 0 ? "−$" : "$") + Math.abs(Number(n)).toLocaleString("es-MX", {minimumFractionDigits: 0, maximumFractionDigits: 2});
+const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const prof = () => PROFILES[S.profile];
+const isAdmin = () => prof().role === "admin";
+const point = () => prof().point;
+const ICONS = { // thin line icons in the style of Lucide (ISC license)
+  sell: '<path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"/><circle cx="7.5" cy="7.5" r="1"/>',
+  box: '<path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12M7.5 4.3l9 5.1"/>',
+  doc: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M16 13H8M16 17H8M10 9H8"/>',
+  cash: '<rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/>',
+  lock: '<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+  scan: '<path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M8 7v10M12 7v10M17 7v10"/>'
+};
+const PICS = {
+  tshirt: '<path d="M16 6 8 10 4 18l6 3 2-4v25h24V17l2 4 6-3-4-8-8-4q-8 6-16 0z"/>',
+  polo: '<path d="M16 6 8 10 4 18l6 3 2-4v25h24V17l2 4 6-3-4-8-8-4q-8 6-16 0z"/><path d="m20 7 4 7 4-7M24 14v6"/>',
+  tank: '<path d="M16 4v6q8 8 16 0V4l4 2v36H12V6z"/>',
+  jacket: '<path d="M16 6 8 10 3 40l7 1 3-20v21h22V21l3 20 7-1-5-30-8-4-8 5z"/><path d="M24 11v31"/>',
+  vest: '<path d="M16 6q8-6 16 0l3 6v30H13V12z"/><path d="M16 6q8 8 16 0M24 14v28"/>',
+  shorts: '<path d="M10 8h28l3 26-12 2-5-14-5 14-12-2z"/>',
+  pants: '<path d="M14 4h20l2 40h-8l-4-28-4 28h-8z"/>',
+  shoe: '<path d="M4 30q0-10 8-14l8 6q10 2 20 4 4 2 4 8v4H4z"/>',
+  plush: '<circle cx="24" cy="18" r="10"/><circle cx="15" cy="9" r="4"/><circle cx="33" cy="9" r="4"/><path d="M14 28q-4 6 0 14h20q4-8 0-14"/>',
+  pin: '<circle cx="24" cy="22" r="14"/><circle cx="24" cy="22" r="7"/>',
+  key: '<circle cx="24" cy="12" r="6"/><path d="M24 18v4M16 22h16l-3 20H19z"/>',
+  fan: '<path d="M24 40 6 16q18-12 36 0z"/><path d="M24 40 15 12M24 40V10M24 40l9-28"/>',
+  bag: '<path d="M12 14q0-10 12-10t12 10v28H12z"/><path d="M16 26h16v10H16z"/>',
+  flag: '<path d="M10 4v40M10 6h28v20H10"/><path d="M19 6v20M28 6v20"/>'
+};
+const icon = k => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]}</svg>`;
+const pic = k => `<svg viewBox="0 0 48 48" aria-hidden="true">${PICS[k] || PICS.tshirt}</svg>`;
+function allVariants() { const out = []; S.groups.forEach(g => g.variants.forEach(v => out.push({g, v}))); return out; }
+function findCode(code) { return allVariants().find(x => x.v.code === code); }
+const sizeLbl = z => z ? "Talla " + z : "";
+function vLabel(g, v) { return [g.name, v.size].filter(Boolean).join(" "); }
+function avail(n) { return n <= 0 ? ["Agotado", "out"] : n <= LOW ? ["Quedan pocos", ""] : ["Hay", ""]; }
+function cartTotal() { return S.cart.reduce((t, l) => t + l.qty * findCode(l.code).g.price, 0); }
+function cartCount() { return S.cart.reduce((t, l) => t + l.qty, 0); }
+const stockTotal = v => WH.reduce((t, w) => t + (v.stock[w] || 0), 0);
+
+function toast(msg) {
+  const t = $("#toast"); t.textContent = msg; t.classList.add("on");
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 2600);
+}
+function chip() {
+  const n = S.queue.length;
+  if (!S.fac.online) return `<span class="chip off"><span class="dot"></span>Sin internet · ${n ? n + (n === 1 ? " venta por enviar" : " ventas por enviar") : "todo guardado"}</span>`;
+  return n ? `<span class="chip"><span class="dot"></span>Enviando ${n}…</span>` : `<span class="chip ok"><span class="dot"></span>Todo enviado</span>`;
+}
+function topBar(title, opts = {}) {
+  const sub = S.user ? `${esc(isAdmin() ? "Administración" : WHL[point()])} · ${esc(S.user)}` : "";
+  return `<div class="top"><div class="row"><h1>${title}</h1>${opts.nolock ? "" :
+    `<button class="iconbtn" data-act="lock" aria-label="Bloquear el teléfono">${icon("lock")}Bloquear</button>`}</div>
+    ${S.user ? `<div class="row" style="margin-top:4px"><span class="sub">${sub}</span>${chip()}</div>` : ""}</div>`;
+}
+function ann(id) {
+  const s = document.getElementById(id);
+  const n = s.dataset.notes ? `<br>${esc(s.dataset.notes)}` : "";
+  return `<div class="ann"><b>${id}</b> · ${s.dataset.reqs}${n}</div>`;
+}
+
+/* ---------------------------------------------------------------- navigation */
+const TOPLEVEL = ["SCR-02", "SCR-12", "SCR-15", "SCR-17"];
+function show(id, push = true) {
+  const el = document.getElementById(id);
+  if (el.classList.contains("overlay")) { RENDER[id](); el.innerHTML = ann(id) + el.innerHTML; el.classList.add("on"); el.querySelector("button")?.focus(); return; }
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("on"));
+  const changed = S.cur !== id;
+  if (push && S.cur && S.cur !== id) S.stack.push(S.cur);
+  if (S.cur === "SCR-06" && id !== "SCR-06") clearTimeout(S.cardT);
+  S.cur = id; RENDER[id](); el.innerHTML = ann(id) + el.innerHTML; el.classList.add("on");
+  const c = el.querySelector(".content"), t = el.querySelector(".top");
+  if (c && t) c.prepend(t); // the top bar scrolls with a translucent background (visual only)
+  if (c) c.scrollTop = 0;
+  if (changed) { el.classList.remove("enter"); void el.offsetWidth; el.classList.add("enter"); } else el.classList.remove("enter");
+  renderNav(); renderFac();
+}
+function closeOverlay(id) { document.getElementById(id).classList.remove("on"); }
+function rerender() { if (S.cur) show(S.cur, false); }
+function renderNav() {
+  const nav = $("#nav");
+  if (!S.user || !TOPLEVEL.includes(S.cur)) { nav.classList.remove("on"); return; }
+  const items = isAdmin() ? [["SCR-12", "box", "Inventario"], ["SCR-15", "doc", "Por cobrar"]]
+                          : [["SCR-02", "sell", "Vender"], ["SCR-15", "doc", "Por cobrar"], ["SCR-17", "cash", "Corte"]];
+  nav.innerHTML = items.map(([id, ic, lb]) => `<button data-act="go" data-to="${id}" class="${S.cur === id ? "cur" : ""}" ${S.cur === id ? 'aria-current="page"' : ""}>${icon(ic)}${lb}</button>`).join("");
+  nav.classList.add("on");
+}
+
+/* ---------------------------------------------------------------- screens */
+const RENDER = {};
+RENDER["SCR-01"] = () => {
+  $("#SCR-01").innerHTML = `${topBar("Boutique Jaguares", {nolock: 1})}
+  <div class="content"><p style="font-size:18px;margin-top:4px"><b>Inicia sesión</b></p>
+   <div class="field" id="f-user"><label for="in-user">Usuario</label><input id="in-user" autocomplete="username" autocapitalize="none">
+     <div class="msg">Escribe tu usuario.</div></div>
+   <div class="field" id="f-pass"><label for="in-pass">Contraseña</label><input id="in-pass" type="password" autocomplete="current-password">
+     <div class="msg">Escribe tu contraseña.</div></div>
+   <div class="note">La primera vez se requiere conexión a internet. Después, la aplicación funciona sin conexión.</div></div>
+  <div class="actions"><button class="btn" data-act="signin">Entrar</button></div>`;
+};
+RENDER["SCR-02"] = () => {
+  $("#SCR-02").innerHTML = `${topBar("Vender")}
+  <div class="content"><div class="searchrow"><label class="sr" for="in-q">Buscar producto</label>
+     <input id="in-q" data-in="q" placeholder="Buscar producto o código" value="${esc(S.q)}" inputmode="search">
+     <button class="iconbtn" data-act="scan" aria-label="Escanear código">${icon("scan")}Escanear</button></div>
+   <div class="cats" role="group" aria-label="Tipo de producto">${CATS.map(([k, l]) => `<button data-act="cat" data-c="${k}" class="${S.cat === k ? "cur" : ""}" aria-pressed="${S.cat === k}">${l}</button>`).join("")}</div>
+   <div class="grid" id="grid"></div></div>
+  <div class="actions" id="cartbar"></div>`;
+  renderGrid(); renderCartbar();
+};
+function renderGrid() {
+  const q = norm(S.q.trim()), p = point();
+  const gs = S.groups.filter(g => (S.cat === "all" || g.type === S.cat) && (!q || norm(g.name).includes(q) || g.variants.some(v => norm(v.code).includes(q))));
+  $("#grid").innerHTML = gs.length ? gs.map(g => {
+    const n = g.variants.reduce((t, v) => t + Math.max(0, v.stock[p] || 0), 0), [lb, cl] = avail(n);
+    const inCart = S.cart.filter(l => findCode(l.code).g === g).reduce((t, l) => t + l.qty, 0);
+    const code = g.variants.length === 1 ? g.variants[0].code : g.variants.length + " tallas";
+    return `<button class="card" data-act="pick" data-g="${g.id}">${inCart ? `<span class="cnt">×${inCart}</span>` : ""}
+      <div class="ph">${pic(g.icon)}</div><div class="nm">${esc(g.name)}</div>
+      <div class="pr">${money(g.price)}</div><div class="cd">${esc(code)}</div><span class="av ${cl}">${lb}</span></button>`;
+  }).join("") : `<p>No encontramos «${esc(S.q)}»${S.cat !== "all" ? " en este tipo de producto" : ""}. Prueba con otra palabra${S.cat !== "all" ? " o toca «Todo»" : ""}.</p>`;
+}
+function renderCartbar() {
+  const n = cartCount();
+  $("#cartbar").innerHTML = n ? `<div class="cartbar"><div class="sum">${n} ${n === 1 ? "artículo" : "artículos"}<br><b>${money(cartTotal())}</b></div>
+      <button class="btn" data-act="go" data-to="SCR-04">Cobrar</button></div>`
+    : `<p class="center" style="margin:8px 0">Toca un producto para agregarlo a la venta.</p>`;
+}
+RENDER["SCR-03"] = () => {
+  const g = S.groups.find(x => x.id === S.sheet), p = point();
+  $("#SCR-03").innerHTML = `<div class="sheet"><h2>${esc(g.name)} · ${money(g.price)}</h2><p style="margin:0 0 10px">Elige la talla:</p>
+    ${g.variants.map(v => { const [lb] = avail(v.stock[p] || 0);
+      return `<button class="opt" data-act="addv" data-code="${v.code}"><span>${esc(v.size)}</span><span class="av">${lb}</span></button>`; }).join("")}
+    <button class="btn sec" data-act="close" data-o="SCR-03">Cancelar</button></div>`;
+};
+RENDER["SCR-04"] = () => {
+  $("#SCR-04").innerHTML = `${topBar("Resumen de la venta")}
+  <div class="content"><button class="link" data-act="to-catalog">‹ Seguir agregando</button>
+   ${S.cart.map(l => { const {g, v} = findCode(l.code);
+     return `<div class="line"><div class="ph">${pic(g.icon)}</div><div class="info"><b>${esc(g.name)}</b><div class="s">${v.size ? esc(sizeLbl(v.size)) + " · " : ""}${money(g.price)} c/u${l.flag ? " · se avisará al administrador" : ""}</div>
+       <button class="link" data-act="ask-remove" data-code="${l.code}" style="padding-left:0">Quitar</button></div>
+       <div class="stepper"><button data-act="dec" data-code="${l.code}" aria-label="Uno menos">−</button><span aria-live="polite">${l.qty}</span><button data-act="inc" data-code="${l.code}" aria-label="Uno más">+</button></div></div>`; }).join("")}
+</div>
+  <div class="actions"><div class="total"><span>Total</span><b>${money(cartTotal())}</b></div>
+   <p style="margin:0 0 6px"><b>¿Cómo paga?</b></p>
+   <div class="paygrid"><button class="opt" data-act="pay" data-m="cash"><b>Efectivo</b></button>
+   <button class="opt" data-act="pay" data-m="card"><b>Tarjeta</b></button>
+   <button class="opt" data-act="pay" data-m="iu"><b>Interuady</b></button></div></div>`;
+};
+function bills(t) { return [50, 100, 200, 500, 1000].filter(x => x > t).slice(0, 2); }
+RENDER["SCR-05"] = () => {
+  const t = cartTotal();
+  $("#SCR-05").innerHTML = `${topBar("Pago en efectivo")}
+  <div class="content"><button class="link" data-act="to-summary">‹ Cambiar forma de pago</button>
+   <div class="total"><span>Total</span><b>${money(t)}</b></div>
+   <div class="field" id="f-cash"><label for="in-cash">¿Con cuánto paga?</label><input id="in-cash" data-in="cash" inputmode="decimal" value="${esc(S.cash)}" placeholder="$0">
+     <div class="msg">El monto es menor que el total.</div></div>
+   <div class="quick"><button data-act="cashq" data-v="${t}">Pago exacto</button>${bills(t).map(b => `<button data-act="cashq" data-v="${b}">${money(b)}</button>`).join("")}</div>
+   <div class="total"><span>Cambio</span><b id="change">—</b></div></div>
+  <div class="actions"><button class="btn" id="b-cash" data-act="confirm-cash">Confirmar venta</button></div>`;
+  updateCash();
+};
+function updateCash() {
+  const t = cartTotal(), r = parseFloat(S.cash), ok = !isNaN(r) && r >= t;
+  $("#change").textContent = ok ? money(r - t) : "—";
+  $("#b-cash").classList.toggle("dis", !ok); $("#b-cash").setAttribute("aria-disabled", String(!ok));
+  $("#f-cash").classList.toggle("invalid", !isNaN(r) && r < t && S.cash !== "");
+}
+/* Card (FR-40): the amount is sent to the Clip terminal; the sale is recorded only when the terminal approves. */
+function sendToTerminal() {
+  S.card = "waiting"; S.cardTries++;
+  clearTimeout(S.cardT);
+  S.cardT = setTimeout(() => {
+    const t = S.fac.terminal;
+    const r = t === "reject" ? "rejected" : t === "noanswer" ? "noanswer" : t === "reject-once" && S.cardTries === 1 ? "rejected" : "approved";
+    if (r === "approved") { commit("card"); return; }
+    S.card = r; if (S.cur === "SCR-06") rerender();
+  }, 2500);
+}
+RENDER["SCR-06"] = () => {
+  const t = money(cartTotal()), st = S.card;
+  const body = st === "waiting"
+    ? `<p class="center" style="font-size:18px">Se envió <b>${t}</b> a la terminal Clip.</p><div class="wait" aria-hidden="true"></div>
+       <p class="center" aria-live="polite"><b>Esperando la terminal…</b><br>Pide al cliente que acerque o inserte su tarjeta en la terminal.</p>
+       <div class="note">Aquí no se escriben datos de la tarjeta. La venta se guarda sola cuando la terminal aprueba el pago.</div>`
+    : `<div class="warn" role="alert"><b>${st === "rejected" ? "La terminal rechazó el pago." : "La terminal no responde."}</b><br>
+       ${st === "rejected" ? "El cliente puede intentar de nuevo con la misma u otra tarjeta, o pagar de otra forma." : "Revisa que la terminal esté encendida y con señal, y vuelve a intentar."}<br>La venta todavía no se ha guardado.</div>`;
+  $("#SCR-06").innerHTML = `${topBar("Pago con tarjeta")}
+  <div class="content"><button class="link" data-act="card-cancel">‹ Cambiar forma de pago</button>
+   <div class="total"><span>Total</span><b>${t}</b></div>${body}</div>
+  ${st === "waiting" ? "" : `<div class="actions"><button class="btn" data-act="card-retry">Intentar de nuevo</button><button class="btn sec" data-act="card-cancel">Cambiar forma de pago</button></div>`}`;
+};
+RENDER["SCR-07"] = () => {
+  const iu = S.iu;
+  $("#SCR-07").innerHTML = `${topBar("Pago con Interuady")}
+  <div class="content"><button class="link" data-act="to-summary">‹ Cambiar forma de pago</button>
+   <div class="total"><span>Total</span><b>${money(cartTotal())}</b></div>
+   <p style="margin-top:0">Los 2 datos son obligatorios.</p>
+   <div class="field" id="f-unit"><label for="in-unit">Dependencia o departamento que paga</label>
+     <select id="in-unit" data-in="iu.unit"><option value="">Elige una</option>${UNITS.map(u => `<option ${iu.unit === u ? "selected" : ""}>${u}</option>`).join("")}</select>
+     <div class="msg">Elige la dependencia que compra.</div></div>
+   <div class="field" id="f-other" style="${iu.unit === "Otra" ? "" : "display:none"}"><label for="in-other">Escribe la dependencia</label><input id="in-other" data-in="iu.other" value="${esc(iu.other)}">
+     <div class="msg">Escribe el nombre de la dependencia.</div></div>
+   <div class="field" id="f-req"><label for="in-req">Solicitante o quien autoriza</label><input id="in-req" data-in="iu.req" value="${esc(iu.req)}">
+     <div class="msg">Escribe quién solicita o autoriza la compra.</div></div>
+   <button class="link" data-act="privacy">Aviso de privacidad</button></div>
+  <div class="actions"><p class="counter" id="iu-count" aria-live="polite"></p><button class="btn" id="b-iu" data-act="confirm-iu">Confirmar venta</button></div>`;
+  updateIU();
+};
+function iuMissing() {
+  const iu = S.iu, m = [];
+  if (!iu.unit || (iu.unit === "Otra" && !iu.other.trim())) m.push(iu.unit === "Otra" ? "f-other" : "f-unit");
+  if (!iu.req.trim()) m.push("f-req");
+  return m;
+}
+function updateIU() {
+  const m = iuMissing();
+  $("#f-other").style.display = S.iu.unit === "Otra" ? "" : "none";
+  $("#iu-count").textContent = m.length ? `Falta${m.length > 1 ? "n" : ""} ${m.length} de 2 datos para confirmar` : "Datos completos";
+  $("#b-iu").classList.toggle("dis", m.length > 0); $("#b-iu").setAttribute("aria-disabled", String(m.length > 0));
+  ["f-unit", "f-other", "f-req"].forEach(f => $("#" + f).classList.toggle("invalid", S.iuTried && m.includes(f)));
+}
+RENDER["SCR-08"] = () => {
+  const {g, v} = findCode(S.pending);
+  $("#SCR-08").innerHTML = `<div class="dialog"><h2>Aparece agotado en ${esc(WHL[point()])}</h2>
+    <p><b>${esc(vLabel(g, v))}</b></p><p>Según este teléfono ya no quedan. Si tienes el producto en la mano, puedes venderlo y se avisará al administrador para que revise las existencias.</p>
+    <button class="btn" data-act="add-anyway">Agregar de todos modos</button><button class="btn sec" data-act="close" data-o="SCR-08">Cancelar</button></div>`;
+};
+RENDER["SCR-09"] = () => {
+  const s = S.last, sent = s.sent;
+  $("#SCR-09").innerHTML = `${topBar("Venta guardada")}
+  <div class="content center"><div class="ok-mark" aria-hidden="true">✓</div>
+   <p class="big" style="margin:0">Venta guardada</p><p>${money(s.total)} · ${esc(s.methodLabel)}${s.method === "card" ? " (aprobado en la terminal)" : ""}</p>
+   <div class="note" style="text-align:left">${sent ? "Ya se envió." : "Está guardada en este teléfono. Se enviará sola cuando haya internet."}</div>
+   ${s.note ? `<div class="note" style="text-align:left">La nota <b>${s.note}</b> se agregó a <b>Cuentas por cobrar</b>.</div>` : ""}
+   ${s.flag ? `<div class="note" style="text-align:left">Se avisará al administrador para que revise las existencias.</div>` : ""}
+   ${S.fac.printer ? `<p>Se imprimió el ticket.</p>` : ""}
+   <button class="link" data-act="go" data-to="SCR-10">Ver ticket en pantalla</button></div>
+  <div class="actions"><button class="btn" data-act="new-sale">Nueva venta</button></div>`;
+};
+RENDER["SCR-10"] = () => {
+  const s = S.last;
+  $("#SCR-10").innerHTML = `${topBar("Ticket")}
+  <div class="content"><div class="ticket">BOUTIQUE JAGUARES UADY<br>${esc(WHF[s.point])}<br>${esc(s.time)}<br>Atendió: ${esc(s.user)}<br>Venta: ${s.id}<br>--------------------------------<br>
+   ${s.lines.map(l => `${l.qty} × ${esc(l.name)}<br>&nbsp;&nbsp;${money(l.price)} c/u = ${money(l.qty * l.price)}`).join("<br>")}<br>--------------------------------<br>
+   TOTAL ${money(s.total)}<br>Forma de pago: ${esc(s.methodLabel)}${s.note ? `<br>Nota Interuady: ${s.note}` : ""}</div></div>
+  <div class="actions"><button class="btn" data-act="back">Listo</button></div>`;
+};
+RENDER["SCR-11"] = () => {
+  const n = S.queue.length;
+  $("#SCR-11").innerHTML = `${topBar("Teléfono bloqueado", {nolock: 1})}
+  <div class="content"><div class="ok-mark" aria-hidden="true">${icon("lock")}</div>
+   ${n ? `<div class="note">${n} ${n === 1 ? "venta guardada" : "ventas guardadas"} en este teléfono, a nombre de quien las hizo. Se enviarán cuando haya internet.</div>` : ""}
+   <div class="field" id="f-unlock"><label for="in-unlock">Contraseña de ${esc(S.lockedUser)}</label><input id="in-unlock" type="password">
+     <div class="msg">Escribe tu contraseña.</div></div></div>
+  <div class="actions"><button class="btn" data-act="unlock">Desbloquear</button><button class="btn sec" data-act="other-account">Entrar con otra cuenta</button></div>`;
+};
+RENDER["SCR-12"] = () => {
+  const w = S.wh, q = norm(S.invQ.trim()), rows = [];
+  allVariants().forEach(({g, v}) => { if (!q || norm(g.name).includes(q) || norm(v.code).includes(q))
+    rows.push({g, v, n: w === "all" ? stockTotal(v) : v.stock[w] || 0, flag: v.flag && (w === "all" ? Object.values(v.flag)[0] : v.flag[w]), neg: w === "all" ? WH.some(x => v.stock[x] < 0) : (v.stock[w] || 0) < 0}); });
+  const flagged = rows.filter(r => r.flag || r.neg);
+  const head = w === "all"
+    ? `<th>Código</th><th>Producto</th><th>Tipo</th><th>Talla</th>${WH.map(x => `<th class="num">${WHL[x]}</th>`).join("")}<th class="num">Total</th><th class="num">Precio de venta</th><th>Marca</th>`
+    : `<th>Código</th><th>Producto</th><th>Tipo</th><th>Talla</th><th class="num">Existencias</th><th class="num">Costo neto</th><th class="num">Precio de venta</th><th>Marca</th><th>Sucursal</th>`;
+  const row = r => w === "all"
+    ? `<td>${r.v.code}</td><td>${esc(r.g.name)}</td><td>${esc(r.g.type)}</td><td>${esc(r.v.size || "—")}</td>${WH.map(x => `<td class="num">${r.v.stock[x] || 0}</td>`).join("")}<td class="num"><b>${r.n}</b></td><td class="num">${money(r.g.price)}</td><td>${esc(r.g.supplier)}</td>`
+    : `<td>${r.v.code}</td><td>${esc(r.g.name)}</td><td>${esc(r.g.type)}</td><td>${esc(r.v.size || "—")}</td><td class="num">${r.n}</td><td class="num">—</td><td class="num">${money(r.g.price)}</td><td>${esc(r.g.supplier)}</td><td>${WHL[w]}</td>`;
+  $("#SCR-12").innerHTML = `${topBar("Inventario")}
+  <div class="content"><div class="seg" role="group" aria-label="Inventario">${[["all", "General"], ...WH.map(x => [x, x === "CDU" ? "CDU" : WHL[x].replace("Ciencias ", "C. ")])].map(([k, l]) => `<button data-act="wh" data-w="${k}" class="${k === w ? "cur" : ""}" aria-pressed="${k === w}">${l}</button>`).join("")}</div>
+   <p style="margin:0 0 8px">${w === "all" ? "<b>Inventario general</b>: las tres sucursales juntas" : `Sucursal <b>${WHF[w]}</b> · actualizado ${SYNCED[w]}`}</p>
+   <div class="searchrow"><label class="sr" for="in-invq">Buscar en el inventario</label><input id="in-invq" data-in="invQ" placeholder="Buscar producto o código" value="${esc(S.invQ)}"></div>
+   ${flagged.length ? `<div class="warn"><b>${flagged.length} ${flagged.length === 1 ? "producto para revisar" : "productos para revisar"}</b>${flagged.map(r => `<br>${esc(vLabel(r.g, r.v))}: ${esc(r.flag || "existencias negativas")}`).join("")}</div>` : ""}
+   <div class="tablewrap"><table><thead><tr>${head}</tr></thead><tbody>${rows.map(r => `<tr class="${r.flag || r.neg ? "flag" : ""}">${row(r)}</tr>`).join("")}</tbody></table></div>
+   <p style="font-size:14px">Desliza la tabla hacia los lados para ver todas las columnas.</p>
+   <div class="note">(Prototipo) Las existencias son simuladas. El alta y la edición de productos no forman parte de este prototipo.</div></div>`;
+};
+function filteredNotes() {
+  const now = new Date("2026-12-04T12:00:00");
+  return S.notes.filter(n => (!S.arUnit || n.unit === S.arUnit) && (S.arStatus === "all" || n.status === S.arStatus)
+    && (S.arPeriod === "all" || (now - new Date(n.date + "T12:00:00")) / 864e5 <= (S.arPeriod === "7" ? 7 : 31)));
+}
+const noteTotal = n => n.lines.reduce((t, l) => t + l.qty * l.price, 0);
+const fdate = d => new Date(d + "T12:00:00").toLocaleDateString("es-MX", {day: "numeric", month: "short", year: "numeric"});
+const stTag = n => n.status === "paid" ? `<span class="tag paid">Pagada</span>` : `<span class="tag">Pendiente</span>`;
+RENDER["SCR-15"] = () => {
+  const ns = filteredNotes(), units = [...new Set(S.notes.map(n => n.unit))];
+  const pend = ns.filter(n => n.status === "pending");
+  $("#SCR-15").innerHTML = `${topBar("Cuentas por cobrar")}
+  <div class="content"><p style="margin-top:0">Ventas pagadas con Interuady.</p>
+   <div class="seg" role="group" aria-label="Estado">${[["all", "Todas"], ["pending", "Pendientes"], ["paid", "Pagadas"]].map(([k, l]) => `<button data-act="arst" data-s="${k}" class="${S.arStatus === k ? "cur" : ""}" aria-pressed="${S.arStatus === k}">${l}</button>`).join("")}</div>
+   <div style="display:flex;gap:8px"><div class="field" style="flex:1"><label for="in-arunit">Dependencia</label><select id="in-arunit" data-in="arUnit"><option value="">Todas</option>${units.map(u => `<option ${S.arUnit === u ? "selected" : ""}>${esc(u)}</option>`).join("")}</select></div>
+   <div class="field" style="flex:1"><label for="in-arper">Fecha</label><select id="in-arper" data-in="arPeriod">${[["all", "Todas"], ["7", "Últimos 7 días"], ["31", "Último mes"]].map(([v, l]) => `<option value="${v}" ${S.arPeriod === v ? "selected" : ""}>${l}</option>`).join("")}</select></div></div>
+   <p><b>${ns.length} ${ns.length === 1 ? "nota" : "notas"}</b> · por cobrar: <b>${money(pend.reduce((t, n) => t + noteTotal(n), 0))}</b></p>
+   ${ns.length ? ns.map(n => `<button class="rowbtn" data-act="note" data-n="${n.id}"><div class="top2"><span>${n.id} · ${esc(n.unit)}</span><span>${money(noteTotal(n))}</span></div><div class="s">${fdate(n.date)} · vendida en ${esc(WHL[n.point] || n.point)} · ${stTag(n)}</div></button>`).join("") : `<p>No hay notas con estos filtros.</p>`}</div>`;
+};
+RENDER["SCR-16"] = () => {
+  const n = S.notes.find(x => x.id === S.note), adm = isAdmin();
+  $("#SCR-16").innerHTML = `${topBar("Nota " + n.id)}
+  <div class="content"><button class="link" data-act="back">‹ Cuentas por cobrar</button>
+   <dl><dt>Estado</dt><dd>${stTag(n)}${n.status === "paid" ? ` · recibo ${esc(n.receipt)}, ${fdate(n.paidOn)} (${esc(n.paidBy)})` : ""}</dd>
+   <dt>Dependencia o departamento</dt><dd>${esc(n.unit)}</dd><dt>Fecha</dt><dd>${fdate(n.date)}</dd><dt>Sucursal</dt><dd>${esc(WHL[n.point] || n.point)}</dd>
+   <dt>Productos</dt><dd>${n.lines.map(l => `${l.qty} × ${esc(l.name)} (${money(l.price)} c/u)`).join("<br>")}</dd><dt>Total</dt><dd class="big">${money(noteTotal(n))}</dd></dl>
+   ${adm ? `<dl><dt>Solicitante o quien autoriza</dt><dd>${esc(n.req)}</dd></dl>` : `<div class="note">Los datos de las personas solo los puede ver el administrador.</div>`}
+   ${adm && n.status === "pending" ? `<p style="margin-bottom:6px"><b>Cuando llegue la transferencia</b></p>
+     <div class="field ${S.rcTried && !S.receipt.trim() ? "invalid" : ""}" id="f-rc"><label for="in-rc">Número de recibo (sistema financiero UADY)</label><input id="in-rc" data-in="receipt" value="${esc(S.receipt)}">
+     <div class="msg">Escribe el número de recibo para marcarla como pagada.</div></div>` : ""}</div>
+  ${adm && n.status === "pending" ? `<div class="actions"><button class="btn" data-act="mark-paid">Marcar como pagada</button></div>` : ""}`;
+};
+function shiftTotals() {
+  const t = {cash: 0, card: 0, iu: 0}; S.shift.forEach(s => t[s.method] += s.total); return t;
+}
+RENDER["SCR-17"] = () => {
+  const t = shiftTotals(), c = parseFloat(S.counted), diff = isNaN(c) ? null : c - t.cash;
+  $("#SCR-17").innerHTML = `${topBar("Corte de caja")}
+  <div class="content"><p style="margin-top:0">Turno de hoy en <b>${esc(WHL[point()])}</b> · ${S.shift.length} ${S.shift.length === 1 ? "venta" : "ventas"}</p>
+   <div class="total"><span>Efectivo</span><b>${money(t.cash)}</b></div>
+   <div class="total"><span>Tarjeta (terminal Clip)</span><b>${money(t.card)}</b></div>
+   <div class="total"><span>Interuady (por cobrar)</span><b>${money(t.iu)}</b></div>
+   <div class="field" id="f-counted"><label for="in-counted">Efectivo contado en caja</label><input id="in-counted" data-in="counted" inputmode="decimal" value="${esc(S.counted)}" placeholder="$0">
+     <div class="msg">Escribe cuánto efectivo contaste.</div></div>
+   <div class="total"><span>Diferencia</span><b id="diff">${diff === null ? "—" : diff === 0 ? "Cuadra" : money(diff)}</b></div>
+   ${diff ? `<div class="note">${diff > 0 ? "Sobra" : "Falta"} ${money(Math.abs(diff))}. Al cerrar el turno se avisará al administrador.</div>` : ""}</div>
+  <div class="actions"><button class="btn" data-act="close-shift">Cerrar turno</button></div>`;
+};
+
+/* ---------------------------------------------------------------- actions */
+function addCode(code, flag) {
+  const l = S.cart.find(x => x.code === code);
+  if (l) { l.qty++; l.flag = l.flag || flag; } else S.cart.push({code, qty: 1, flag: !!flag});
+  const {g, v} = findCode(code);
+  if (!S.hints[S.user]) { S.hints[S.user] = 1; toast("Agregado. En «Cobrar» puedes cambiar la cantidad o quitarlo."); }
+  else toast("Agregado: " + vLabel(g, v));
+  if (S.cur === "SCR-02") { renderGrid(); renderCartbar(); } else if (S.cur === "SCR-04") rerender();
+}
+function tryAdd(code) {
+  const {v} = findCode(code);
+  const inCart = (S.cart.find(x => x.code === code) || {qty: 0}).qty;
+  if ((v.stock[point()] || 0) - inCart <= 0) { S.pending = code; show("SCR-08"); return; }
+  addCode(code, false);
+}
+function commit(method) {
+  const p = point(), lines = S.cart.map(l => { const {g, v} = findCode(l.code); v.stock[p] = (v.stock[p] || 0) - l.qty;
+    if (l.flag) { v.flag = v.flag || {}; v.flag[p] = "Se vendió con existencias en 0"; }
+    return {name: vLabel(g, v), qty: l.qty, price: g.price}; });
+  const total = cartTotal(), id = "V-" + String(++S.sales).padStart(4, "0");
+  const labels = {cash: "Efectivo", card: "Tarjeta", iu: "Interuady"};
+  let note = null;
+  if (method === "iu") { note = "N-" + String(S.notes.length + 1).padStart(4, "0");
+    S.notes.push({id: note, date: new Date().toLocaleDateString("en-CA"), point: p, unit: S.iu.unit === "Otra" ? S.iu.other.trim() : S.iu.unit, req: S.iu.req.trim(), status: "pending", lines}); }
+  const sale = {id, user: S.user, point: p, method, methodLabel: labels[method], total, lines, note, flag: S.cart.some(l => l.flag),
+    time: new Date().toLocaleString("es-MX", {dateStyle: "short", timeStyle: "short"}), sent: S.fac.online};
+  if (!S.fac.online) S.queue.push(sale);
+  S.shift.push({method, total});
+  S.last = sale; S.cart = []; S.cash = ""; S.iu = {unit: "", other: "", req: ""}; S.iuTried = false; S.card = null; S.cardTries = 0; S.stack = [];
+  show("SCR-09", false);
+}
+function flush() {
+  if (!S.fac.online || !S.queue.length) return;
+  setTimeout(() => { const n = S.queue.length; if (!S.fac.online || !n) return; S.queue = []; toast(`Se ${n === 1 ? "envió 1 venta" : "enviaron " + n + " ventas"}.`); rerender(); }, 1500);
+}
+function signIn(name) {
+  const key = norm(name.trim());
+  S.user = name.trim().replace(/^./, c => c.toUpperCase());
+  S.profile = NAMES[key] || S.fac.profile; S.stack = []; S.cur = null;
+  show(prof().start);
+}
+function dialog(html) { const d = $("#dlg"); d.innerHTML = `<div class="dialog">${html}</div>`; d.classList.add("on"); d.querySelector("button")?.focus(); }
+
+const ACT = {
+  go: d => show(d.to),
+  "to-catalog": () => { S.stack = []; show("SCR-02", false); },
+  "to-summary": () => { S.stack = ["SCR-02"]; show("SCR-04", false); },
+  back: () => { const prev = S.stack.pop(); show(prev || (S.user ? prof().start : "SCR-01"), false); },
+  close: d => closeOverlay(d.o),
+  signin: () => {
+    const u = $("#in-user").value, p = $("#in-pass").value;
+    $("#f-user").classList.toggle("invalid", !u.trim()); $("#f-pass").classList.toggle("invalid", !p);
+    if (u.trim() && p) signIn(u);
+  },
+  lock: () => { clearTimeout(S.cardT); S.card = null; S.lockedUser = S.user; S.cart = []; S.stack = []; show("SCR-11"); renderNav(); },
+  unlock: () => { const p = $("#in-unlock").value; $("#f-unlock").classList.toggle("invalid", !p); if (p) { S.stack = []; S.cur = null; show(prof().start); } },
+  "other-account": () => { S.user = null; S.profile = null; S.stack = []; S.cur = null; show("SCR-01"); },
+  cat: d => { const x = $(".cats").scrollLeft; S.cat = d.c; rerender(); $(".cats").scrollLeft = x; },
+  pick: d => { const g = S.groups.find(x => x.id === d.g); if (g.variants.length > 1) { S.sheet = g.id; show("SCR-03"); } else tryAdd(g.variants[0].code); },
+  addv: d => { closeOverlay("SCR-03"); tryAdd(d.code); },
+  "add-anyway": () => { closeOverlay("SCR-08"); addCode(S.pending, true); },
+  scan: () => {
+    if (S.fac.scanner) { $("#in-q").value = ""; S.q = ""; $("#in-q").focus(); toast("Lector listo: escanea el código del producto."); return; }
+    const c = $("#cam"); c.innerHTML = `<div class="camera"><p style="font-size:18px"><b>Apunta la cámara al código de barras</b></p><div class="frame"></div>
+      <button class="btn sec" data-act="cam-sim">(Prototipo) Simular lectura: P0103</button><button class="btn sec" data-act="close" data-o="cam">Cancelar</button></div>`;
+    c.classList.add("on");
+  },
+  "cam-sim": () => { closeOverlay("cam"); tryAdd("P0103"); },
+  inc: d => { const l = S.cart.find(x => x.code === d.code); const {v} = findCode(d.code);
+    if ((v.stock[point()] || 0) - l.qty <= 0 && !l.flag) { S.pending = d.code; show("SCR-08"); return; } l.qty++; rerender(); },
+  dec: d => { const l = S.cart.find(x => x.code === d.code); if (l.qty > 1) { l.qty--; rerender(); } else ACT["ask-remove"](d); },
+  "ask-remove": d => { const {g, v} = findCode(d.code);
+    dialog(`<h2>¿Quitar este artículo?</h2><p>${esc(vLabel(g, v))}</p><button class="btn" data-act="remove" data-code="${d.code}">Quitar</button><button class="btn sec" data-act="close" data-o="dlg">Cancelar</button>`); },
+  remove: d => { closeOverlay("dlg"); S.cart = S.cart.filter(x => x.code !== d.code); if (!S.cart.length) show("SCR-02", false); else rerender(); },
+  pay: d => { if (d.m === "card") { S.cardTries = 0; sendToTerminal(); } show({cash: "SCR-05", card: "SCR-06", iu: "SCR-07"}[d.m]); },
+  "card-retry": () => { sendToTerminal(); rerender(); },
+  "card-cancel": () => { clearTimeout(S.cardT); S.card = null; ACT["to-summary"](); },
+  cashq: d => { S.cash = String(d.v); $("#in-cash").value = S.cash; updateCash(); },
+  "confirm-cash": () => { const r = parseFloat(S.cash); if (isNaN(r) || r < cartTotal()) { $("#f-cash").classList.add("invalid"); $("#f-cash .msg").textContent = isNaN(r) ? "Escribe con cuánto paga o toca «Pago exacto»." : "El monto es menor que el total."; $("#in-cash").focus(); return; } commit("cash"); },
+  "confirm-iu": () => { S.iuTried = true; const m = iuMissing(); updateIU(); if (m.length) { $("#" + m[0] + " input, #" + m[0] + " select").focus(); return; } commit("iu"); },
+  privacy: () => dialog(`<h2>Aviso de privacidad</h2><p>Aquí se mostrará el aviso de privacidad de la UADY para estos datos. Puedes enseñarlo a la persona que te da sus datos.</p><p class="note">(Prototipo) El texto lo proporciona la UADY.</p><button class="btn" data-act="close" data-o="dlg">Cerrar</button>`),
+  "new-sale": () => { S.stack = []; show("SCR-02", false); },
+  wh: d => { S.wh = d.w; rerender(); },
+  arst: d => { S.arStatus = d.s; rerender(); },
+  note: d => { S.note = d.n; S.receipt = ""; S.rcTried = false; show("SCR-16"); },
+  "mark-paid": () => { S.rcTried = true; if (!S.receipt.trim()) { rerender(); $("#in-rc").focus(); return; }
+    const n = S.notes.find(x => x.id === S.note); Object.assign(n, {status: "paid", receipt: S.receipt.trim(), paidOn: new Date().toLocaleDateString("en-CA"), paidBy: S.user});
+    toast(`La nota ${n.id} quedó como pagada.`); rerender(); },
+  "close-shift": () => { const c = parseFloat(S.counted);
+    if (isNaN(c)) { $("#f-counted").classList.add("invalid"); $("#in-counted").focus(); return; }
+    const d = c - shiftTotals().cash;
+    dialog(`<h2>¿Cerrar el turno?</h2><p>Efectivo contado: <b>${money(c)}</b>${d ? ` · ${d > 0 ? "sobra" : "falta"} ${money(Math.abs(d))}` : " · cuadra"}.</p><p>Después de cerrar ya no se pueden registrar ventas en este turno.</p>
+      <button class="btn" data-act="shift-done">Cerrar turno</button><button class="btn sec" data-act="close" data-o="dlg">Cancelar</button>`); },
+  "shift-done": () => { closeOverlay("dlg"); S.shift = []; S.counted = ""; toast("Turno cerrado. Se envió el corte al administrador."); ACT["other-account"](); },
+  facToggle: () => $("#facpanel").classList.toggle("on")
+};
+document.addEventListener("click", e => {
+  const a = e.target.closest("[data-act]"); if (!a) return;
+  if (a.classList.contains("dis") && a.dataset.act !== "confirm-iu" && a.dataset.act !== "confirm-cash") return;
+  e.preventDefault(); ACT[a.dataset.act](a.dataset, a);
+});
+document.addEventListener("input", e => {
+  const el = e.target, k = el.dataset.in; if (!k) return;
+  if (k === "q") { S.q = el.value; const hit = findCode(el.value.trim().toUpperCase()); if (hit && S.fac.scanner) { S.q = ""; el.value = ""; tryAdd(hit.v.code); } renderGrid(); return; }
+  if (k === "cash") { S.cash = el.value.replace(",", "."); updateCash(); return; }
+  if (k.startsWith("iu.")) { S.iu[k.slice(3)] = el.value; updateIU(); return; }
+  if (k === "invQ") { S.invQ = el.value; const pos = el.selectionStart; rerender(); const i = $("#in-invq"); i.focus(); i.setSelectionRange(pos, pos); return; }
+  if (k === "receipt") { S.receipt = el.value; return; }
+  if (k === "counted") { S.counted = el.value.replace(",", "."); const pos = el.selectionStart; rerender(); const i = $("#in-counted"); i.focus(); i.setSelectionRange(pos, pos); return; }
+  if (k === "arUnit" || k === "arPeriod") { S[k] = el.value; rerender(); }
+});
+document.addEventListener("change", e => { if (e.target.dataset.in === "iu.unit") { S.iu.unit = e.target.value; updateIU(); } });
+document.addEventListener("keydown", e => { if (e.key === "Escape") ["SCR-03", "SCR-08", "dlg", "cam"].forEach(closeOverlay); });
+
+/* ---------------------------------------------------------------- facilitator panel and demo states */
+function renderFac() {
+  if (!document.body.classList.contains("fac")) return;
+  const f = S.fac, scr = [...document.querySelectorAll("section.screen")].map(s => s.id).sort();
+  $("#facpanel").innerHTML = `<b>Facilitador</b> (no lo ve el participante)
+    <label>Perfil al entrar<select data-fac="profile">${Object.entries(PROFILES).map(([k, p]) => `<option value="${k}" ${f.profile === k ? "selected" : ""}>${p.name}</option>`).join("")}</select></label>
+    <label>Respuesta de la terminal Clip<select data-fac="terminal">${[["approve", "Aprueba"], ["reject-once", "Rechaza la 1.ª vez, luego aprueba"], ["reject", "Rechaza siempre"], ["noanswer", "No responde"]].map(([k, l]) => `<option value="${k}" ${f.terminal === k ? "selected" : ""}>${l}</option>`).join("")}</select></label>
+    <label>Tema<select data-fac="theme">${[["light", "Claro (pruebas)"], ["auto", "Según el teléfono"], ["dark", "Oscuro"]].map(([k, l]) => `<option value="${k}" ${f.theme === k ? "selected" : ""}>${l}</option>`).join("")}</select></label>
+    <label><input type="checkbox" data-fac="online" ${f.online ? "checked" : ""}> Hay internet</label>
+    <label><input type="checkbox" data-fac="printer" ${f.printer ? "checked" : ""}> Impresora conectada</label>
+    <label><input type="checkbox" data-fac="scanner" ${f.scanner ? "checked" : ""}> Lector de códigos conectado</label>
+    <label><input type="checkbox" data-fac="annot" ${document.body.classList.contains("annot") ? "checked" : ""}> Anotaciones (SCR, requisitos)</label>
+    <label>Ir a pantalla (estado de ejemplo)<select data-fac="demo"><option value="">—</option>${scr.map(s => `<option>${s}</option>`).join("")}</select></label>
+    <button class="btn sec" data-act="facReset" style="min-height:40px;font-size:15px">Reiniciar prototipo</button>`;
+}
+ACT.facReset = () => { clearTimeout(S.cardT); reset(true); show("SCR-01"); };
+document.addEventListener("change", e => {
+  const k = e.target.dataset.fac; if (!k) return;
+  if (k === "annot") { document.body.classList.toggle("annot", e.target.checked); return; }
+  if (k === "demo") { if (e.target.value) demo(e.target.value); return; }
+  S.fac[k] = e.target.type === "checkbox" ? e.target.checked : e.target.value;
+  if (k === "online") flush();
+  if (k === "theme") { document.documentElement.dataset.theme = S.fac.theme; return; }
+  if (S.cur && S.user && S.cur !== "SCR-06") rerender();
+});
+function demo(id) {
+  ["SCR-03", "SCR-08", "dlg", "cam"].forEach(closeOverlay); clearTimeout(S.cardT);
+  reset(true);
+  const as = (p, u) => { S.profile = p; S.user = u; };
+  const cart = () => { S.cart = [{code: "P0103", qty: 2, flag: false}, {code: "P2700", qty: 1, flag: false}]; };
+  const sale = m => { as("att_soc", "Luis"); cart(); S.queue = [{}]; if (m === "iu") S.iu = {unit: "Facultad de Ingeniería", other: "", req: "Persona Ejemplo A"}; commit(m); };
+  switch (id) {
+    case "SCR-01": show("SCR-01"); break;
+    case "SCR-02": as("att_soc", "Luis"); S.hints.Luis = 1; S.queue = [{}]; cart(); show("SCR-02"); break;
+    case "SCR-03": as("att_soc", "Luis"); S.hints.Luis = 1; cart(); show("SCR-02"); S.sheet = "jag-azul"; show("SCR-03"); break;
+    case "SCR-04": as("att_soc", "Luis"); cart(); S.cur = "SCR-02"; show("SCR-04"); break;
+    case "SCR-05": as("att_soc", "Luis"); cart(); S.cash = "1000"; S.cur = "SCR-04"; show("SCR-05"); break;
+    case "SCR-06": as("att_soc", "Luis"); cart(); S.card = "rejected"; S.cur = "SCR-04"; show("SCR-06"); break;
+    case "SCR-07": as("att_soc", "Luis"); cart(); S.iu = {unit: "Facultad de Ingeniería", other: "", req: ""}; S.iuTried = true; S.cur = "SCR-04"; show("SCR-07"); break;
+    case "SCR-08": as("att_soc", "Luis"); S.hints.Luis = 1; show("SCR-02"); S.pending = "P1905"; show("SCR-08"); break;
+    case "SCR-09": sale("card"); break;
+    case "SCR-10": sale("iu"); show("SCR-10"); break;
+    case "SCR-11": as("att_soc", "Luis"); S.queue = [{}, {}]; S.lockedUser = "Luis"; show("SCR-11"); break;
+    case "SCR-12": as("admin", "Daniela"); show("SCR-12"); break;
+    case "SCR-15": as("att_soc", "Luis"); show("SCR-15"); break;
+    case "SCR-16": as("admin", "Daniela"); S.cur = "SCR-15"; S.note = "N-0003"; show("SCR-16"); break;
+    case "SCR-17": as("att_soc", "Luis"); S.counted = "480"; show("SCR-17"); break;
+  }
+}
+window.demo = demo; window.ACT = ACT; // used by the screenshot script and the facilitator
+
+/* ---------------------------------------------------------------- start */
+reset(false);
+document.documentElement.dataset.theme = S.fac.theme;
+const qs = location.search + location.hash;
+if (/[?&#]f\b/.test(qs)) document.body.classList.add("fac");
+if (/notas/.test(qs)) document.body.classList.add("annot");
+if (/prueba/.test(qs)) S.fac.terminal = "reject-once"; // test link: the Clip terminal rejects the first card attempt (task TA-3)
+show("SCR-01");
+</script>
+</body>
+</html>

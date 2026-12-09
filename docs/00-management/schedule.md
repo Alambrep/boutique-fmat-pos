@@ -1,10 +1,10 @@
 # Schedule
 
-> **Task:** T-10 · **Rubric criterion:** 2 · **Owner of every task:** Alan Pérez (individual project)
+> **Tasks:** T-10, T-14, T-29 · **Rubric criteria:** 2 (delivery 1), 5a (delivery 2), 7 (delivery 3) · **Owner of every task:** Alan Pérez (individual project)
 >
-> Actual dates and times come from the git history and GitHub issues; see the [task log](task-log.md) and [logbook](logbook/).
+> Actual dates come from the git history and GitHub issues; see the [task log](task-log.md) and [logbook](logbook/).
 
-**How this schedule was built.** The project was assigned on 2026-08-14 (see the [meeting log](meetings.md)); the work recorded in this repository started on 2026-09-28. Tasks T-01…T-13 were registered as issues on 2026-09-28 at 23:26, after work had begun, so the *Planned* dates in §2 were set on that day and are not evidence of earlier planning. §4 records what actually happened.
+**How this schedule was built.** The project was assigned on 2026-08-14 (see the [meeting log](meetings.md)); the work recorded in this repository started on 2026-09-28. Tasks T-01…T-13 were registered as issues on 2026-09-28, after work had begun, so the *Planned* dates in §2 were set on that day and are not evidence of earlier planning. §4 records what actually happened.
 
 **Lesson learned for delivery 2.** Compressing delivery 1 into two days confirmed the time risk identified in the [project definition](../01-definition/project-definition.md#43-project-risks). From delivery 2 on, each task is created as an issue with an estimate **before** work starts, and the schedules in §5 and §6 get real dates as soon as each delivery date is announced.
 
@@ -14,7 +14,7 @@
 |---|---|---|---|---|
 | 1 | `first-delivery` | Project definition, hypothesis-based user modeling (proto-personas), initial requirements, research plan | 2026-09-30 | Delivered (tag `delivery-1`) |
 | 2 | `second-delivery` | Requirements evolution, design guidelines, low-fidelity prototype, interaction design, inspection (optional), usability test protocol (V-07 sketch); field research (V-01…V-06) ready but blocked pending the client's permission | 2026-10-31 | Delivered (tag `delivery-2`) |
-| 3 | `third-delivery` | Iterated prototype, usability testing, technical tests (V-08) | To be announced | Planned |
+| 3 | `third-delivery` | Analysis of existing points of sale and build-or-buy decision, store visits, prototype v3, usability tests, summary of the three deliveries, lessons learned | 2026-12-09 at the latest (target 2026-12-07) | In progress |
 
 ## 2. Delivery 1 — activities
 
@@ -50,17 +50,15 @@ Delivery 1 was executed in work sessions (see the [logbook](logbook/)). The time
 
 ```mermaid
 gantt
-  title Delivery 1 — work sessions (actual, approximate)
-  dateFormat YYYY-MM-DD HH:mm
-  axisFormat %d %H:%M
+  title Delivery 1 — work by day (actual)
+  dateFormat YYYY-MM-DD
+  axisFormat %d %b
   section 2026-09-28
-  S1 Repository, client requirements (T-01, T-02) :done, 2026-09-28 19:35, 2026-09-28 20:20
-  S2 Definition, hypotheses, personas, scenarios, FR, NFR, sources (T-02 … T-08, T-11) :done, 2026-09-28 22:30, 2026-09-29 00:00
+  Repository, client requirements, definition, hypotheses, personas, scenarios, FR, NFR, sources (T-01 … T-08, T-11) :done, 2026-09-28, 1d
   section 2026-09-29
-  S3 POS comparison, research plan, schedule, metrics (T-02, T-09 … T-12) :done, 2026-09-29 00:00, 2026-09-29 00:35
-  S4 Two reviews and fixes across artifacts (T-01 … T-12) :done, 2026-09-29 17:39, 2026-09-29 19:25
+  POS comparison, research plan, schedule, metrics; two reviews and fixes (T-01 … T-12) :done, 2026-09-29, 1d
   section 2026-09-30
-  S5 Author's name, video link, closing (T-01, T-11 … T-13) :done, 2026-09-30 14:49, 2026-09-30 15:40
+  Author's name, video link, closing (T-01, T-11 … T-13) :done, 2026-09-30, 1d
 ```
 
 ## 5. Delivery 2 — plan (due 2026-10-31)
@@ -95,19 +93,57 @@ Cut order: **T-25 → T-22 → T-15 (reduced)**. A cut task is closed as *Cancel
 | Date | Planned | Actual |
 |---|---|---|
 | Tue 2026-10-27 | Issues, T-14, T-15 | Done as planned; T-15 waits for the author's review of the Spanish versions ([logbook](logbook/2026-10-27.md)) |
-| Wed 2026-10-28 | T-15, T-16, T-17, T-19 | **No work session.** The day's tasks moved |
+| Wed 2026-10-28 | T-15, T-16, T-17, T-19 | Moved to Thursday and Friday |
 | Thu 2026-10-29 | T-18, T-20, T-21 | T-19 (moved from Wednesday), T-20 (v1, author's review pending), T-18 and T-21 done ([logbook](logbook/2026-10-29.md)). T-16 and T-17 move to Friday |
 | Fri 2026-10-30 | T-22, T-23, T-24, T-25, T-27 | Now also T-16 and T-17. Checkpoint A was met (v1 reviewed on 2026-10-29), but the author **cancelled T-22** to make room for T-16 and T-17 |
-| Fri 2026-10-30 (session from 16:31) | — | Checkpoint B (14:00) not met: no session before 16:31, so **T-25 is cancelled**. Done: T-20 phone test (author), T-16, T-17, T-24 (except the Spanish SUS text) ([logbook](logbook/2026-10-30.md)) |
+| Fri 2026-10-30 (checkpoint B) | — | Checkpoint B not met: protocol and v2 not finished in time, so **T-25 is cancelled**. Done: T-20 phone test (author), T-16, T-17, T-24 (except the Spanish SUS text) ([logbook](logbook/2026-10-30.md)) |
 | Sat 2026-10-31 | T-28 video and closing | Done: Spanish SUS added (T-24), prototype v2 (T-23), author's reviews applied (T-15), video recorded by the author, closing ([logbook](logbook/2026-10-31.md)) |
 
-## 6. Delivery 3 — planned activities (dates to be set when announced)
+## 6. Delivery 3 — plan (due 2026-12-09)
 
-The final delivery rubric ([original](../../client/originals/Rubric_Final_Delivery-HCI.pdf)) asks for a summary of the changes across the three deliveries, the product by user-centred design phase with the transition between stages and prototypes, the usability tests in detail (materials, evidence, analysis, results), lessons learned, the presentation and teamwork. Delivery 2 artifacts are built so they can be reused: requirement change log, versioned prototypes with an evolution log, and a test protocol that can be run as is.
+**How this plan was built.** In the call of 2026-11-27 the client set the last day of the semester, **2026-12-09**, as the latest due date, and said the work should have started with an analysis of existing points of sale and a build-or-buy decision ([summary](meetings.md#2026-11-27-call--summary)). The plan was rebuilt the same day around that analysis, and tasks T-29…T-45 were created as issues with estimated hours, **before** work on them started ([milestone "Delivery 3"](https://github.com/Alambrep/boutique-fmat-pos/milestone/3)). Target: close on 2026-12-07 and keep 2026-12-08 and 2026-12-09 as a buffer for the client's review.
 
-| Week | Activities | Tasks (to be created) |
+**Change from the previous version of this section.** It planned field research (V-01…V-06), test rounds including a two-week memorability task, and technical tests on a phone (V-08). After the call, interviews and technical tests were cancelled and observation was replaced by store visits ([validation plan §8](../02-research/validation-plan.md#8-delivery-3-status-of-the-activities)); the two-week memorability task does not fit the remaining time.
+
+| Day | Tasks | What only the author can do | Est. (h) |
+|---|---|---|---|
+| Fri 2026-11-27 | Issues and milestone; T-29 setup; T-30 call record | Send the invitations to the test participants | 2.0 |
+| Sat 2026-11-28 – Sun 2026-11-29 | T-31 analysis of existing points of sale; T-32 draft decision and one-page summary for the client | Product list and prices of the client's catalog (T-35); weights of the decision matrix (T-32) | 5.5 |
+| Mon 2026-11-30 | T-32 review and summary sent to the client with a meeting request; T-33 store visits; T-34 requirements and user model; T-35 catalog; T-36 v3 starts; T-38 starts | Review and send the summary; visit the stores; same sale task in the commercial apps (T-38) | 6.5 |
+| Tue 2026-12-01 | T-36 v3 finished; T-37 protocol update and pilot; T-38 | Pilot; meeting with the client if he gives a time | 6.5 |
+| Wed 2026-12-02 – Thu 2026-12-03 | T-39 test sessions | Run the sessions | 3.0 |
+| Fri 2026-12-04 | T-40 analysis and results; T-41 v3.1 *(conditional)* | Review the results | 4.5 |
+| Sat 2026-12-05 | T-42 summary of the three deliveries and product by phase; T-43 lessons learned | Write the lessons learned | 3.5 |
+| Sun 2026-12-06 – Mon 2026-12-07 | T-45 slides, video, rubric map, PR and tag | Record the video; approve the PR; tell the client | 3.0 |
+| Every session | T-44 logbook, task tracking, contribution metric | — | 1.0 |
+
+Total estimated: **35.5 h**; without the conditional task (T-41): **34.0 h**. T-36 and T-38 are split between Monday and Tuesday; their hours are counted on the day they finish.
+
+**Checkpoints and cut order.**
+
+| Checkpoint | Condition to go ahead | If not met |
 |---|---|---|
-| 1 | Field research V-01…V-06 when permission is granted; iterate the prototype on its findings and on the delivery 2 pilot, if run | T-29 |
-| 2 | Usability test rounds (V-07), including the two-week memorability task (NFR-05) | T-30 |
-| 3 | Technical tests on a reference low-end phone: performance, offline, scanner and printer (V-08) | T-31 |
-| 4 | Final requirements revision, lessons learned, report and presentation | T-32…T-33 |
+| A — Mon 2026-11-30, morning | Analysis (T-31) and draft decision (T-32) reviewed by the author | Send the summary to the client marked as preliminary; do not delay the meeting request |
+| B — Mon 2026-11-30, end of day | At least three student participants confirmed for 2026-12-02 or 2026-12-03 | Run the sessions with the participants available and report the number as it is |
+| C — Fri 2026-12-04, end of day | Test results (T-40) complete | Cut **T-41**; the changes go to the results as recommendations |
+
+Cut order: **T-41 → T-38 (reduced to one commercial app) → T-33 (one store)**. A cut task is closed as *Cancelled* in the task log, with the reason.
+
+### Re-plan (2026-12-03)
+
+**Deviation.** The work planned for 2026-11-28 to 2026-12-01 was done from 2026-12-01 to 2026-12-03, so the plan above moved about two days. Checkpoint A was met on 2026-12-01 (summary sent to the client as preliminary). Checkpoint B was met on 2026-12-03 (three participants of group A confirmed), with the sessions moved to 2026-12-04 and 2026-12-05. T-33 (store visits) was cancelled; T-38 (hands-on trial of a commercial app) was replaced by the documentation review in the [market analysis](../02-research/results/market-analysis.md). The deadline (2026-12-09) does not change; the margin day is used up.
+
+| Day | Tasks | What only the author can do |
+|---|---|---|
+| Thu 2026-12-03 | T-36 v3 and its visual redesign *(done)*; T-37 protocol *(done)* | Try the test link *(done)* |
+| Fri 2026-12-04 | T-37 pilot; T-39 two sessions of group A | Pilot session; run the sessions |
+| Sat 2026-12-05 | T-39 one session of group A and the two of group A2 | Run the sessions |
+| Sun 2026-12-06 | T-40 analysis and results; T-41 v3.1 *(conditional)* | Review the results |
+| Mon 2026-12-07 | T-42 summary of the three deliveries; T-43 lessons learned; T-45 slides | Write the lessons learned |
+| Tue 2026-12-08 | T-45 video, rubric map, PR and tag | Record the video; approve the PR |
+| Wed 2026-12-09 | Due date; margin only if something is late | — |
+
+| Checkpoint | Condition to go ahead | If not met |
+|---|---|---|
+| C — Sun 2026-12-06, end of day | Test results (T-40) complete | Cut **T-41**; the changes go to the results as recommendations |
+| D — Tue 2026-12-08, end of day | Video recorded and PR ready | Use 2026-12-09 to finish |

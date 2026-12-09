@@ -104,3 +104,21 @@ Weeks are counted from the day the client grants permission (see [§7](#7-delive
 
 **When permission arrives.** Run the activities in the order of [§5](#5-schedule): V-04 first (it also answers Q-01…Q-17), then V-05 and V-01, then V-02, V-03 and V-06. Results update the hypotheses, personas, scenarios and requirements through the [traceability matrix](../04-requirements/traceability-matrix.md), and feed the iteration of the prototype in delivery 3.
 
+
+## 8. Delivery 3 status of the activities
+
+> Updated 2026-11-27 (T-30), after the [call with the client](../00-management/meetings.md#2026-11-27-call--summary).
+
+The client answered most open questions in a call and said that interviewing the staff is not needed: he had already visited the boutique, and the process is simple. He also said the author should have visited the Matemáticas and Sociales stores to size the operation. The plan changes accordingly.
+
+| Activity | Delivery 3 status | Reason |
+|---|---|---|
+| V-01 Observation | **Replaced** by visits to the Matemáticas and Sociales stores as a customer (T-33), with the same guide; nothing recorded | Client, 2026-11-27 |
+| V-02 Seller interviews | **Cancelled** | Client: interviews are not needed; staff are students |
+| V-03 CDU interview | **Cancelled** | Same; the client described the inventory process at CDU |
+| V-04 Client interview | **Done for the client** (2026-11-27); the Central Administration part does not apply (H-11, H-16 refuted); accounting contact (Q-05) not pursued | — |
+| V-05 Device and connectivity check | **Cancelled** | Client: the specific implementation is not of interest (CR-27) |
+| V-06 Review of current records | **Replaced** by looking at a sales note during the store visits, if one is given to the author as a customer (T-33) | No access to the notebooks; the client described them |
+| V-07 Usability test | **Runs in delivery 3** (T-37, T-39), remote and moderated | — |
+| V-08 Technical device test | **Cancelled** | Same reason as V-05 |
+| *New:* analysis of existing points of sale | **Added** (T-31, T-32, T-38) | Client: it should have been the first step |
