@@ -71,11 +71,11 @@ Owner of every task: **Alan Pérez** (individual project). Same status values an
 | T-35 | Simulated catalog and inventory | Alan Pérez | 3 | Completed | 1.5 | | Real names and prices with source; stock labeled as simulated | [#39](https://github.com/Alambrep/boutique-fmat-pos/issues/39) |
 | T-36 | Prototype v3 and evolution log | Alan Pérez | 3 | Completed | 3.0 | | v3 on a phone; evolution v2 → v3; traceability; author's review | [#40](https://github.com/Alambrep/boutique-fmat-pos/issues/40) |
 | T-37 | Protocol update and pilot | Alan Pérez | 4 | Completed | 2.0 | | Remote 20-minute protocol; groups; pilot and adjustments | [#41](https://github.com/Alambrep/boutique-fmat-pos/issues/41) |
-| T-38 | Analytical comparison of the sale task | Alan Pérez | 3, 4 | Planned | 1.5 | | Same task in every app; steps, taps, screens | [#42](https://github.com/Alambrep/boutique-fmat-pos/issues/42) |
+| T-38 | Analytical comparison of the sale task | Alan Pérez | 3, 4 | Cancelled | 1.5 | | Same task in every app; steps, taps, screens | [#42](https://github.com/Alambrep/boutique-fmat-pos/issues/42) |
 | T-39 | Usability test sessions | Alan Pérez | 4 | Completed | 3.0 | | Consent; sheets and SUS anonymized; participants per group | [#43](https://github.com/Alambrep/boutique-fmat-pos/issues/43) |
 | T-40 | Test analysis and results | Alan Pérez | 4 | Completed | 3.0 | | Metrics against levels per group; problems with severity; H-xx updated | [#44](https://github.com/Alambrep/boutique-fmat-pos/issues/44) |
-| T-41 | Prototype v3.1 *(conditional)* | Alan Pérez | 3 | Planned | 1.5 | | Each change linked to a finding | [#45](https://github.com/Alambrep/boutique-fmat-pos/issues/45) |
-| T-42 | Summary of the three deliveries and product by phase | Alan Pérez | 1, 2, 3 | Planned | 2.0 | | Changes per delivery; product by phase; transitions | [#46](https://github.com/Alambrep/boutique-fmat-pos/issues/46) |
-| T-43 | Lessons learned | Alan Pérez | 5 | Planned | 1.5 | | Each lesson with evidence; mistakes; course objective | [#47](https://github.com/Alambrep/boutique-fmat-pos/issues/47) |
+| T-41 | Prototype v3.1 *(conditional)* | Alan Pérez | 3 | Cancelled | 1.5 | | Each change linked to a finding | [#45](https://github.com/Alambrep/boutique-fmat-pos/issues/45) |
+| T-42 | Summary of the three deliveries and product by phase | Alan Pérez | 1, 2, 3 | Completed | 2.0 | | Changes per delivery; product by phase; transitions | [#46](https://github.com/Alambrep/boutique-fmat-pos/issues/46) |
+| T-43 | Lessons learned | Alan Pérez | 5 | Completed | 1.5 | | Each lesson with evidence; mistakes; course objective | [#47](https://github.com/Alambrep/boutique-fmat-pos/issues/47) |
 | T-44 | Logbook, tracking and contribution metric | Alan Pérez | 7 | In progress | 1.0 | | Task log current; logbook per session; metric recomputed | [#48](https://github.com/Alambrep/boutique-fmat-pos/issues/48) |
 | T-45 | Video and closing | Alan Pérez | 6 | Planned | 3.0 | | Video ≤ 5 min; rubric map with self-assessment; PR and tag | [#49](https://github.com/Alambrep/boutique-fmat-pos/issues/49) |
