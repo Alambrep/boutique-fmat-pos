@@ -77,5 +77,5 @@ Owner of every task: **Alan Pérez** (individual project). Same status values an
 | T-41 | Prototype v3.1 *(conditional)* | Alan Pérez | 3 | Cancelled | 1.5 | | Each change linked to a finding | [#45](https://github.com/Alambrep/boutique-fmat-pos/issues/45) |
 | T-42 | Summary of the three deliveries and product by phase | Alan Pérez | 1, 2, 3 | Completed | 2.0 | | Changes per delivery; product by phase; transitions | [#46](https://github.com/Alambrep/boutique-fmat-pos/issues/46) |
 | T-43 | Lessons learned | Alan Pérez | 5 | Completed | 1.5 | | Each lesson with evidence; mistakes; course objective | [#47](https://github.com/Alambrep/boutique-fmat-pos/issues/47) |
-| T-44 | Logbook, tracking and contribution metric | Alan Pérez | 7 | In progress | 1.0 | | Task log current; logbook per session; metric recomputed | [#48](https://github.com/Alambrep/boutique-fmat-pos/issues/48) |
-| T-45 | Video and closing | Alan Pérez | 6 | Planned | 3.0 | | Video ≤ 5 min; rubric map with self-assessment; PR and tag | [#49](https://github.com/Alambrep/boutique-fmat-pos/issues/49) |
+| T-44 | Logbook, tracking and contribution metric | Alan Pérez | 7 | Completed | 1.0 | | Task log current; logbook per session; metric recomputed | [#48](https://github.com/Alambrep/boutique-fmat-pos/issues/48) |
+| T-45 | Video and closing | Alan Pérez | 6 | Completed | 3.0 | | Video ≤ 5 min; rubric map with self-assessment; PR and tag | [#49](https://github.com/Alambrep/boutique-fmat-pos/issues/49) |

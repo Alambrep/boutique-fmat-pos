@@ -3,33 +3,36 @@
 > Project for the **Human-Computer Interaction** course (B.Sc. in Software Engineering, FMAT-UADY).
 > **Delivery 1 (delivered):** project definition, hypothesis-based user modeling and initial requirements.
 > **Delivery 2 (delivered 2026-10-31):** requirements evolution, design guidelines, low-fidelity prototype, interaction design and usability test protocol.
-> **Delivery 3 (final, in progress, due 2026-12-09):** analysis of existing points of sale and build-or-buy decision, store visits, prototype v3, usability tests, summary of the three deliveries and lessons learned.
+> **Delivery 3 (final, delivered 2026-12-09):** analysis of existing points of sale and build-or-buy decision, prototype v3, usability tests, summary of the three deliveries and lessons learned.
 
 | | |
 |---|---|
 | **Author** | Alan Pérez (individual work) |
 | **Client** | Course professor (Boutique FMAT-UADY) |
-| **Current delivery** | 3 of 3 — in progress, due 2026-12-09 at the latest |
+| **Current delivery** | 3 of 3 — delivered 2026-12-09 |
 | **Branch** | [`third-delivery`](https://github.com/Alambrep/boutique-fmat-pos/tree/third-delivery) |
-| **Status** | In progress — milestone [Delivery 3](https://github.com/Alambrep/boutique-fmat-pos/milestone/3); [rubric map](RUBRIC-MAP.md) |
-| **Previous deliveries** | Delivery 2 — tag [`delivery-2`](https://github.com/Alambrep/boutique-fmat-pos/releases/tag/delivery-2) · Delivery 1 — tag [`delivery-1`](https://github.com/Alambrep/boutique-fmat-pos/releases/tag/delivery-1) |
-| **Design** | [Clickable low-fidelity prototype v2](design/prototype/v2/) — open it online on a phone: https://alambrep.github.io/boutique-fmat-pos/design/prototype/v2/ — its screens, and [how it evolved from v1](design/prototype-evolution.md); [design folder](design/README.md) |
-| **Video / presentation** | [Delivery 2 video](https://youtu.be/mztWLFfF07M) · [Delivery 1 video](https://youtu.be/kahF-t9Y5TM) — both listed in [`docs/05-presentation/`](docs/05-presentation/README.md) |
+| **Status** | Delivered — milestone [Delivery 3](https://github.com/Alambrep/boutique-fmat-pos/milestone/3); [rubric map](RUBRIC-MAP.md) |
+| **Deliveries** | Delivery 3 — tag [`delivery-3`](https://github.com/Alambrep/boutique-fmat-pos/releases/tag/delivery-3) · Delivery 2 — tag [`delivery-2`](https://github.com/Alambrep/boutique-fmat-pos/releases/tag/delivery-2) · Delivery 1 — tag [`delivery-1`](https://github.com/Alambrep/boutique-fmat-pos/releases/tag/delivery-1) |
+| **Design** | [High-fidelity prototype v3](design/prototype/v3/) — open it online on a phone: https://alambrep.github.io/boutique-fmat-pos/design/prototype/v3/ — and [how it evolved from v1 and v2](design/prototype-evolution.md); [design folder](design/README.md) |
+| **Video / presentation** | [Delivery 3 video](https://youtu.be/AaBWXR3PjQw) · [Delivery 2 video](https://youtu.be/mztWLFfF07M) · [Delivery 1 video](https://youtu.be/kahF-t9Y5TM) — all listed in [`docs/05-presentation/`](docs/05-presentation/README.md) |
 
 ---
 
 ## For the evaluator
 
-**Start here: [RUBRIC-MAP.md](RUBRIC-MAP.md)** — every item of the final delivery rubric with a direct link to the section that covers it (in progress). The delivery 2 summary below is kept until the final delivery closes:
+**Start here: [RUBRIC-MAP.md](RUBRIC-MAP.md)** — every item of the final delivery rubric with a direct link to the section that covers it. Summary:
 
-| Delivery 2 criterion | Main evidence |
+| Delivery 3 criterion | Main evidence |
 |---|---|
-| 1 — Evolution of the requirements | [Change log](docs/04-requirements/changes.md), [usability specification](docs/04-requirements/non-functional-requirements.md#0-usability-specification), [FR ↔ NFR map](docs/04-requirements/traceability-matrix.md#6-functional--non-functional-requirements), [requirements → design](docs/04-requirements/traceability-matrix.md#5-requirements--design-screens-and-interactions) |
-| 2 — Interface prototyping | [Prototypes v1 and v2](design/README.md), [evolution](design/prototype-evolution.md), [design guidelines](design/guidelines.md), [interaction design](design/interaction-design.md) |
-| 3 — Inspection methods (optional) | Planned (T-22, conditional) |
-| 4 — Usability test sketch | [Usability test protocol](docs/06-evaluation/usability-test/protocol.md) and [Spanish materials](docs/06-evaluation/usability-test/es/README.md) |
-| 5 — Teamwork (individual) | [Task log](docs/00-management/task-log.md), [logbook](docs/00-management/logbook/), [schedule](docs/00-management/schedule.md), [contribution metrics](docs/00-management/contribution-metrics.md) |
-| 6 — Presentation | [Delivery 2 video](https://youtu.be/mztWLFfF07M) |
+| 1 — Summary of progress | [Summary of the three deliveries](docs/07-closing/summary.md#1-progress-and-readjustments) |
+| 2 — Product by user-centred design phase | [Summary §2](docs/07-closing/summary.md#2-product-by-user-centred-design-activity) |
+| 3 — Each stage in detail | [Transitions](docs/07-closing/summary.md#3-transitions-between-stages-and-prototypes), [market analysis and decision](docs/02-research/results/market-analysis.md), [prototype v3](https://alambrep.github.io/boutique-fmat-pos/design/prototype/v3/), [prototype evolution](design/prototype-evolution.md) |
+| 4 — Usability tests | [Protocol](docs/06-evaluation/usability-test/protocol.md), [materials](docs/06-evaluation/usability-test/es/README.md), [results](docs/06-evaluation/usability-test/results/README.md) |
+| 5 — Lessons learned | [Lessons learned](docs/07-closing/lessons-learned.md) |
+| 6 — Presentation | [Delivery 3 video](https://youtu.be/AaBWXR3PjQw) |
+| 7 — Teamwork (individual) | [Task log](docs/00-management/task-log.md), [logbook](docs/00-management/logbook/), [contribution metrics](docs/00-management/contribution-metrics.md) |
+
+The maps of deliveries 1 and 2 are linked from [RUBRIC-MAP.md](RUBRIC-MAP.md).
 
 Delivery 1 evidence (definition, research plan, user modeling) remains in place; its map is linked from [RUBRIC-MAP.md](RUBRIC-MAP.md).
 

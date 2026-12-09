@@ -1,6 +1,6 @@
 # Clickable prototype — version 3 (current)
 
-> **Task:** T-36 · **Rubric criteria (delivery 3):** 2, 3 · **Built:** 2026-12-03 (visual redesign the same day)
+> **Task:** T-36 · **Rubric criteria (delivery 3):** 2, 3 · **Built:** 2026-12-03 (visual redesign the same day) · **Online:** https://alambrep.github.io/boutique-fmat-pos/design/prototype/v3/
 >
 > Version 2 adapted to the client's answers of the [2026-11-27 call](../../../docs/00-management/meetings.md#2026-11-27-call--summary), with the real catalog of Boutique Jaguares and the card charge sent to the Clip terminal. What changed and why: [prototype evolution](../../prototype-evolution.md#changes-v2--v3).
 

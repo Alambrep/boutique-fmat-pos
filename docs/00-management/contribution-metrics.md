@@ -22,11 +22,11 @@ The metric is the **share of the completed work owned by each team member**, wei
 
 ## 1. Contribution per delivery
 
-Computed by `tools/metrics.py` from the task log at the close of delivery 2.
+Computed by `tools/metrics.py` from the task log at the close of delivery 3.
 
 | Member | Delivery 1 | Delivery 2 | Delivery 3 |
 |---|---|---|---|
-| Alan Pérez | 100% (13 of 13 tasks) | 100% (21.0 of 21.0 h) | — |
+| Alan Pérez | 100% (13 of 13 tasks) | 100% (21.0 of 21.0 h) | 100% (22.0 of 22.0 h) |
 
 **Delivery 2 progress at close:**
 
@@ -37,6 +37,8 @@ Computed by `tools/metrics.py` from the task log at the close of delivery 2.
 | Actual hours logged in delivery 2 tasks | ≈ 4.0 h |
 
 Actual hours equal the sum of the session hours in the [logbook](logbook/) (0.8 + 1.2 + 0.7 + 1.3 h); the time the author spent recording the video is not logged.
+
+**Delivery 3 at close:** 17 tasks (14 completed, 3 cancelled: T-33, T-38, T-41); 22.0 of 22.0 estimated hours completed (**100%**), excluding cancelled tasks; ≈ 20.5 h in the [logbook](logbook/) from 2026-11-27 to 2026-12-09.
 
 ## 2. Quantitative metrics
 
