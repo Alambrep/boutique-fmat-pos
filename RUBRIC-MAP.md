@@ -1,6 +1,6 @@
 # Rubric map — Delivery 3 (final)
 
-Where each item of the [final delivery rubric](client/rubric-delivery-3.md) ([original](client/originals/Rubric_Final_Delivery-HCI.pdf)) is covered in this repository. Every link opens the exact section. Items still in progress show the task (`T-xx`) that will cover them; the self-assessment is filled in at the close of the delivery (T-45).
+Where each item of the [final delivery rubric](client/rubric-delivery-3.md) ([original](client/originals/Rubric_Final_Delivery-HCI.pdf)) is covered in this repository. Every link opens the exact section.
 
 **Author:** Alan Pérez · **Branch:** [`third-delivery`](https://github.com/Alambrep/boutique-fmat-pos/tree/third-delivery) · **Delivered:** 2026-12-09 · **Milestone:** [Delivery 3](https://github.com/Alambrep/boutique-fmat-pos/milestone/3) · **Video:** pending (T-45)
 
