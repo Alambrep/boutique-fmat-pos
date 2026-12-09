@@ -50,5 +50,20 @@ In v3 the changes come **from the client**, not yet from users: the usability te
 ## What stays open for the next versions
 
 - Recognition by real product photos (CR-10): v1, v2 and v3 use drawings `[R39]`; v3 uses the real product names and prices.
-- The client's term *Interuady*: the author, a UADY student, did not know it (2026-10-29); the test's closing interview asks participants about it. *C.P.* was dropped in v3 (CR-25).
+- The client's term *Interuady*: the author, a UADY student, did not know it (2026-10-29). In the usability test, 1 of 5 participants did not know it (UP-08); everyone entered the Interuady data correctly. *C.P.* was dropped in v3 (CR-25).
 - Everything that depends on open questions Q-01…Q-17 ([design guidelines §6](guidelines.md#6-decisions-left-open)).
+
+## Changes planned after the usability test
+
+The [usability test of v3](../docs/06-evaluation/usability-test/results/README.md) (5 participants, 2026-12-04 to 2026-12-07) is the first source of changes that comes from users. Each change below is linked to a problem found; none is implemented in delivery 3, which is due two days after the last session, so the next version starts from this list (T-41).
+
+| Problem | Severity | Screens | Change |
+|---|---|---|---|
+| UP-01 The keyboard covers the field or the confirm button | S2 | SCR-07, SCR-05, SCR-01 | Scroll the focused field into view; keep the confirm button above the keyboard; the keyboard's key moves to the next field or closes it |
+| UP-02 Participants tap the item count on the *Cobrar* bar to remove or change items | S2 | SCR-02, SCR-04 | The item count opens the sale summary with *Quitar* and − / + |
+| UP-03 *Por cobrar* is mistaken for checkout | S2 | Tab bar, SCR-15 | Rename the tab, for example *Notas*, with a distinct icon |
+| UP-04 Quantity is set by tapping + several times | S2 | SCR-04 | Allow typing the quantity |
+| UP-05 The way back from the Interuady screen is not found | S2 | SCR-07 | Back button in the top bar of every payment screen |
+| UP-06 A swipe reloads the page and loses the sale | S2 | All | Disable pull-to-refresh; keep the current sale after a reload |
+| UP-07 Search limited to the selected product type | S3 | SCR-02 | Show results from every type when the selected one has none |
+

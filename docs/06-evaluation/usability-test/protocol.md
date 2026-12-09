@@ -1,6 +1,6 @@
 # Usability test protocol (V-07)
 
-> **Tasks:** T-24 (delivery 2), T-37 (delivery 3) · **Rubric criteria:** 4a–4d (delivery 2); 2, 3 (delivery 3) · **Status:** revised for delivery 3 (2026-12-03): remote sessions of about 20 minutes, three tasks, prototype v3. The delivery 2 version (40-minute sessions, seven tasks, prototype v2) is kept at tag [`delivery-2`](https://github.com/Alambrep/boutique-fmat-pos/blob/delivery-2/docs/06-evaluation/usability-test/protocol.md).
+> **Tasks:** T-24 (delivery 2), T-37 (delivery 3) · **Rubric criteria:** 4a–4d (delivery 2); 2, 3 (delivery 3) · **Status:** revised for delivery 3 (2026-12-03): remote sessions of about 20 minutes, three tasks, prototype v3. Run between 2026-12-04 and 2026-12-07; [results](results/README.md). The delivery 2 version (40-minute sessions, seven tasks, prototype v2) is kept at tag [`delivery-2`](https://github.com/Alambrep/boutique-fmat-pos/blob/delivery-2/docs/06-evaluation/usability-test/protocol.md).
 >
 > Facilitator and author: Alan Pérez. Participant-facing materials are in Spanish in [`es/`](es/README.md); this document is the English reference. Prototype under test: [v3](../../../design/prototype/v3/), opened with the participants' link `index.html#prueba` (§6).
 
@@ -35,7 +35,7 @@ Criteria applied to every NFR of the [usability specification](../../04-requirem
 
 | Group | Represents | Criteria | Participants | Mode |
 |---|---|---|---|---|
-| **A** (primary) | P-01, store attendant | University students of programs that are not about computing; use the phone daily; have not used a point-of-sale app | **3**: students of marketing and accounting (UADY) and law (another university) | Remote |
+| **A** (primary) | P-01, store attendant | University students of programs that are not about computing; use the phone daily; have not used a point-of-sale app | **3**: students of accounting (UADY) and law (two, at other universities) | Remote |
 | **A2** (secondary, reported separately) | P-01 with less familiarity with digital technology, which the brief asks the design to consider `[PRJ-03]` | Adults who are not students and use the phone mainly for calls and messaging | **2**: relatives of the author | In person |
 | Pilot | — | Group A criteria | **1**: a relative of the author who studies visual arts at UADY. **Not counted** in the results | Remote or in person |
 
@@ -144,7 +144,7 @@ Changes made after the pilot, listed before the first session:
 
 | Date | Change to the protocol | Reason |
 |---|---|---|
-| — | — | — |
+| 2026-12-04 | None | Pilot `PIL-01`: 21 min 37 s; cards understood; no technical failure; all tasks completed. Minor improvement areas were left unchanged so that every session used the same version |
 
 ## 10. Ethics and data
 
